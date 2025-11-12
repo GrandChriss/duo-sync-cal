@@ -1,0 +1,101 @@
+import { format } from "date-fns";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
+import { EventPill } from "./EventPill";
+import type { Event, Assignee } from "@/types/calendar";
+
+interface DayDrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  date: Date | null;
+  onAddEvent: (date: Date) => void;
+  onEditEvent: (event: Event) => void;
+  selectedAssignee: Assignee | "All";
+  searchQuery: string;
+  showHighUrgencyOnly: boolean;
+}
+
+export const DayDrawer = ({
+  isOpen,
+  onClose,
+  date,
+  onAddEvent,
+  onEditEvent,
+  selectedAssignee,
+  searchQuery,
+  showHighUrgencyOnly,
+}: DayDrawerProps) => {
+  const dateStr = date ? format(date, "yyyy-MM-dd") : "";
+
+  const { data: events = [], isLoading } = useQuery({
+    queryKey: ["events", dateStr],
+    queryFn: async () => {
+      if (!date) return [];
+      const { data, error } = await supabase
+        .from("events")
+        .select("*")
+        .eq("date", dateStr)
+        .order("urgency", { ascending: false })
+        .order("created_at", { ascending: true });
+      
+      if (error) throw error;
+      return data as Event[];
+    },
+    enabled: !!date && isOpen,
+  });
+
+  // Apply filters
+  const filteredEvents = events.filter((event) => {
+    if (selectedAssignee !== "All" && event.assignee !== selectedAssignee) return false;
+    if (searchQuery && !event.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    if (showHighUrgencyOnly && event.urgency !== "high") return false;
+    return true;
+  });
+
+  if (!date) return null;
+
+  return (
+    <Sheet open={isOpen} onOpenChange={onClose}>
+      <SheetContent className="w-full sm:max-w-md">
+        <SheetHeader>
+          <SheetTitle>{format(date, "MMMM d, yyyy")}</SheetTitle>
+          <SheetDescription>
+            {filteredEvents.length === 0 
+              ? "No events for this day"
+              : `${filteredEvents.length} event${filteredEvents.length === 1 ? "" : "s"}`
+            }
+          </SheetDescription>
+        </SheetHeader>
+
+        <div className="mt-6 space-y-4">
+          <Button onClick={() => onAddEvent(date)} className="w-full">
+            <Plus className="mr-2 h-4 w-4" />
+            Add Event
+          </Button>
+
+          {isLoading ? (
+            <div className="space-y-2">
+              <div className="h-12 rounded bg-muted/50 animate-pulse" />
+              <div className="h-12 rounded bg-muted/50 animate-pulse" />
+              <div className="h-12 rounded bg-muted/50 animate-pulse" />
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {filteredEvents.map((event) => (
+                <div key={event.id} className="rounded-lg border border-border bg-card p-3">
+                  <EventPill event={event} onClick={() => onEditEvent(event)} />
+                  {event.description && (
+                    <p className="mt-2 text-xs text-muted-foreground">{event.description}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+};

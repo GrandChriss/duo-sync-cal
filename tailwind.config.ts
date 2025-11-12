@@ -57,6 +57,17 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        urgency: {
+          high: "hsl(var(--urgency-high))",
+          medium: "hsl(var(--urgency-medium))",
+          low: "hsl(var(--urgency-low))",
+        },
+        calendar: {
+          today: "hsl(var(--calendar-today))",
+          hover: "hsl(var(--calendar-hover))",
+          selected: "hsl(var(--calendar-selected))",
+          "other-month": "hsl(var(--calendar-other-month))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -1,0 +1,140 @@
+import { useState } from "react";
+import { addMonths, subMonths, startOfMonth, endOfMonth, eachDayOfInterval, format, isSameMonth, isToday, startOfWeek, endOfWeek } from "date-fns";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CalendarGrid } from "@/components/calendar/CalendarGrid";
+import { FilterBar } from "@/components/calendar/FilterBar";
+import { EventModal } from "@/components/calendar/EventModal";
+import { DayDrawer } from "@/components/calendar/DayDrawer";
+import { UrgencyLegend } from "@/components/calendar/UrgencyLegend";
+import type { Event, Assignee, Urgency } from "@/types/calendar";
+
+const Calendar = () => {
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [selectedAssignee, setSelectedAssignee] = useState<Assignee | "All">("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showHighUrgencyOnly, setShowHighUrgencyOnly] = useState(false);
+  const [isEventModalOpen, setIsEventModalOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const [isDayDrawerOpen, setIsDayDrawerOpen] = useState(false);
+  const [drawerDate, setDrawerDate] = useState<Date | null>(null);
+
+  const handlePreviousMonth = () => setCurrentDate(subMonths(currentDate, 1));
+  const handleNextMonth = () => setCurrentDate(addMonths(currentDate, 1));
+
+  const handleAddEvent = (date?: Date) => {
+    setSelectedDate(date || null);
+    setSelectedEvent(null);
+    setIsEventModalOpen(true);
+  };
+
+  const handleEditEvent = (event: Event) => {
+    setSelectedEvent(event);
+    setIsEventModalOpen(true);
+  };
+
+  const handleDayClick = (date: Date) => {
+    setDrawerDate(date);
+    setIsDayDrawerOpen(true);
+  };
+
+  const handleEventModalClose = () => {
+    setIsEventModalOpen(false);
+    setSelectedDate(null);
+    setSelectedEvent(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Header */}
+      <header className="sticky top-0 z-10 border-b border-border bg-card">
+        <div className="mx-auto max-w-[1600px] px-6 py-4">
+          <div className="flex items-center justify-between">
+            <h1 className="text-xl font-semibold">Shared To-Do Calendar</h1>
+            
+            <div className="flex items-center gap-4">
+              {/* Month Navigation */}
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handlePreviousMonth}
+                  aria-label="Previous month"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </Button>
+                <span className="min-w-[160px] text-center text-sm font-medium">
+                  {format(currentDate, "MMMM yyyy")}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleNextMonth}
+                  aria-label="Next month"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </Button>
+              </div>
+
+              <UrgencyLegend />
+
+              <Button onClick={() => handleAddEvent()}>
+                <Plus className="mr-2 h-4 w-4" />
+                Add Event
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Filter Bar */}
+      <div className="border-b border-border bg-card">
+        <div className="mx-auto max-w-[1600px] px-6 py-3">
+          <FilterBar
+            selectedAssignee={selectedAssignee}
+            onAssigneeChange={setSelectedAssignee}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            showHighUrgencyOnly={showHighUrgencyOnly}
+            onHighUrgencyToggle={setShowHighUrgencyOnly}
+          />
+        </div>
+      </div>
+
+      {/* Calendar Grid */}
+      <main className="mx-auto max-w-[1600px] p-6">
+        <CalendarGrid
+          currentDate={currentDate}
+          selectedAssignee={selectedAssignee}
+          searchQuery={searchQuery}
+          showHighUrgencyOnly={showHighUrgencyOnly}
+          onDayClick={handleDayClick}
+          onEventClick={handleEditEvent}
+        />
+      </main>
+
+      {/* Event Modal */}
+      <EventModal
+        isOpen={isEventModalOpen}
+        onClose={handleEventModalClose}
+        event={selectedEvent}
+        prefilledDate={selectedDate}
+      />
+
+      {/* Day Drawer */}
+      <DayDrawer
+        isOpen={isDayDrawerOpen}
+        onClose={() => setIsDayDrawerOpen(false)}
+        date={drawerDate}
+        onAddEvent={handleAddEvent}
+        onEditEvent={handleEditEvent}
+        selectedAssignee={selectedAssignee}
+        searchQuery={searchQuery}
+        showHighUrgencyOnly={showHighUrgencyOnly}
+      />
+    </div>
+  );
+};
+
+export default Calendar;
