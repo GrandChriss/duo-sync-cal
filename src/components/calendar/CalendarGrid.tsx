@@ -1,10 +1,11 @@
 import { startOfMonth, endOfMonth, startOfWeek, endOfWeek, eachDayOfInterval, format, isSameMonth } from "date-fns";
 import { DayCell } from "./DayCell";
-import type { Event, Assignee } from "@/types/calendar";
+import type { Event, Profile } from "@/types/calendar";
 
 interface CalendarGridProps {
   currentDate: Date;
-  selectedAssignee: Assignee | "All";
+  profiles: Profile[];
+  selectedAssignee: string;
   searchQuery: string;
   showHighUrgencyOnly: boolean;
   onDayClick: (date: Date) => void;
@@ -15,6 +16,7 @@ const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export const CalendarGrid = ({
   currentDate,
+  profiles,
   selectedAssignee,
   searchQuery,
   showHighUrgencyOnly,
@@ -49,6 +51,7 @@ export const CalendarGrid = ({
             key={day.toISOString()}
             date={day}
             isCurrentMonth={isSameMonth(day, currentDate)}
+            profiles={profiles}
             selectedAssignee={selectedAssignee}
             searchQuery={searchQuery}
             showHighUrgencyOnly={showHighUrgencyOnly}

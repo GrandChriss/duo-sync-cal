@@ -4,20 +4,20 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import type { Assignee } from "@/types/calendar";
+import type { Profile } from "@/types/calendar";
 
 interface FilterBarProps {
-  selectedAssignee: Assignee | "All";
-  onAssigneeChange: (assignee: Assignee | "All") => void;
+  profiles: Profile[];
+  selectedAssignee: string;
+  onAssigneeChange: (assignee: string) => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
   showHighUrgencyOnly: boolean;
   onHighUrgencyToggle: (show: boolean) => void;
 }
 
-const assigneeOptions: (Assignee | "All")[] = ["All", "Me", "Svajus"];
-
 export const FilterBar = ({
+  profiles,
   selectedAssignee,
   onAssigneeChange,
   searchQuery,
@@ -25,6 +25,12 @@ export const FilterBar = ({
   showHighUrgencyOnly,
   onHighUrgencyToggle,
 }: FilterBarProps) => {
+  const assigneeOptions = ["All", ...profiles.map(p => p.id)];
+  const getDisplayName = (id: string) => {
+    if (id === "All") return "All";
+    return profiles.find(p => p.id === id)?.full_name || id;
+  };
+
   return (
     <div className="flex flex-wrap items-center gap-4">
       {/* Assignee Filter */}
@@ -40,7 +46,7 @@ export const FilterBar = ({
               selectedAssignee === option && "bg-accent"
             )}
           >
-            {option}
+            {getDisplayName(option)}
           </Button>
         ))}
       </div>

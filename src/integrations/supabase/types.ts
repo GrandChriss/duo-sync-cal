@@ -23,6 +23,7 @@ export type Database = {
           id: string
           title: string
           urgency: string
+          user_id: string | null
         }
         Insert: {
           assignee: string
@@ -32,6 +33,7 @@ export type Database = {
           id?: string
           title: string
           urgency: string
+          user_id?: string | null
         }
         Update: {
           assignee?: string
@@ -41,6 +43,36 @@ export type Database = {
           id?: string
           title?: string
           urgency?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          email: string
+          full_name: string
+          id: string
+        }
+        Insert: {
+          created_at?: string | null
+          email: string
+          full_name: string
+          id: string
+        }
+        Update: {
+          created_at?: string | null
+          email?: string
+          full_name?: string
+          id?: string
         }
         Relationships: []
       }

@@ -5,20 +5,22 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { EventPill } from "./EventPill";
-import type { Event, Assignee } from "@/types/calendar";
+import type { Event, Profile } from "@/types/calendar";
 
 interface DayDrawerProps {
+  profiles: Profile[];
   isOpen: boolean;
   onClose: () => void;
   date: Date | null;
   onAddEvent: (date: Date) => void;
   onEditEvent: (event: Event) => void;
-  selectedAssignee: Assignee | "All";
+  selectedAssignee: string;
   searchQuery: string;
   showHighUrgencyOnly: boolean;
 }
 
 export const DayDrawer = ({
+  profiles,
   isOpen,
   onClose,
   date,
@@ -49,7 +51,7 @@ export const DayDrawer = ({
 
   // Apply filters
   const filteredEvents = events.filter((event) => {
-    if (selectedAssignee !== "All" && event.assignee !== selectedAssignee) return false;
+    if (selectedAssignee !== "All" && event.user_id !== selectedAssignee) return false;
     if (searchQuery && !event.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
     if (showHighUrgencyOnly && event.urgency !== "high") return false;
     return true;

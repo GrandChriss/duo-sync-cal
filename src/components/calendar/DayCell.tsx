@@ -3,12 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { EventPill } from "./EventPill";
 import { cn } from "@/lib/utils";
-import type { Event, Assignee } from "@/types/calendar";
+import type { Event, Profile } from "@/types/calendar";
 
 interface DayCellProps {
   date: Date;
   isCurrentMonth: boolean;
-  selectedAssignee: Assignee | "All";
+  profiles: Profile[];
+  selectedAssignee: string;
   searchQuery: string;
   showHighUrgencyOnly: boolean;
   onDayClick: (date: Date) => void;
@@ -20,6 +21,7 @@ interface DayCellProps {
 export const DayCell = ({
   date,
   isCurrentMonth,
+  profiles,
   selectedAssignee,
   searchQuery,
   showHighUrgencyOnly,
@@ -47,7 +49,7 @@ export const DayCell = ({
 
   // Apply filters
   const filteredEvents = events.filter((event) => {
-    if (selectedAssignee !== "All" && event.assignee !== selectedAssignee) return false;
+    if (selectedAssignee !== "All" && event.user_id !== selectedAssignee) return false;
     if (searchQuery && !event.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
     if (showHighUrgencyOnly && event.urgency !== "high") return false;
     return true;

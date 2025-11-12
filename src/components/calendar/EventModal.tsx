@@ -11,9 +11,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Event, Assignee, Urgency } from "@/types/calendar";
+import { useAuth } from "@/contexts/AuthContext";
+import type { Event, Urgency, Profile } from "@/types/calendar";
 
 interface EventModalProps {
+  profiles: Profile[];
   isOpen: boolean;
   onClose: () => void;
   event: Event | null;
@@ -26,13 +28,14 @@ const urgencyOptions: { value: Urgency; label: string }[] = [
   { value: "high", label: "High" },
 ];
 
-export const EventModal = ({ isOpen, onClose, event, prefilledDate }: EventModalProps) => {
+export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: EventModalProps) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [date, setDate] = useState("");
-  const [assignee, setAssignee] = useState<Assignee>("Me");
+  const [assigneeId, setAssigneeId] = useState<string>("");
   const [urgency, setUrgency] = useState<Urgency>("medium");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const { profile } = useAuth();
 
   const queryClient = useQueryClient();
 
@@ -42,18 +45,18 @@ export const EventModal = ({ isOpen, onClose, event, prefilledDate }: EventModal
         setTitle(event.title);
         setDescription(event.description || "");
         setDate(event.date);
-        setAssignee(event.assignee);
+        setAssigneeId(event.user_id);
         setUrgency(event.urgency);
       } else {
         setTitle("");
         setDescription("");
         setDate(prefilledDate ? format(prefilledDate, "yyyy-MM-dd") : format(new Date(), "yyyy-MM-dd"));
-        setAssignee("Me");
+        setAssigneeId(profile?.id || profiles[0]?.id || "");
         setUrgency("medium");
       }
       setErrors({});
     }
-  }, [isOpen, event, prefilledDate]);
+  }, [isOpen, event, prefilledDate, profile, profiles]);
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -69,11 +72,13 @@ export const EventModal = ({ isOpen, onClose, event, prefilledDate }: EventModal
     mutationFn: async () => {
       if (!validate()) throw new Error("Validation failed");
 
+      const assigneeProfile = profiles.find(p => p.id === assigneeId);
       const eventData = {
         title: title.trim(),
         description: description.trim() || null,
         date,
-        assignee,
+        assignee: assigneeProfile?.full_name || "",
+        user_id: assigneeId,
         urgency,
       };
 
@@ -180,13 +185,16 @@ export const EventModal = ({ isOpen, onClose, event, prefilledDate }: EventModal
             <Label htmlFor="assignee">
               Assignee <span className="text-destructive">*</span>
             </Label>
-            <Select value={assignee} onValueChange={(value) => setAssignee(value as Assignee)}>
+            <Select value={assigneeId} onValueChange={setAssigneeId}>
               <SelectTrigger id="assignee">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="Me">Me</SelectItem>
-                <SelectItem value="Svajus">Svajus</SelectItem>
+                {profiles.map((p) => (
+                  <SelectItem key={p.id} value={p.id}>
+                    {p.full_name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
