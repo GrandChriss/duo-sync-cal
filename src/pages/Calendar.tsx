@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { ChevronLeft, ChevronRight, Plus, LogOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, LogOut, FolderKanban } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { EventModal } from "@/components/calendar/EventModal";
 import { DayDrawer } from "@/components/calendar/DayDrawer";
 import { UrgencyLegend } from "@/components/calendar/UrgencyLegend";
 import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 import type { Event, Profile } from "@/types/calendar";
 
 const Calendar = () => {
@@ -23,6 +24,7 @@ const Calendar = () => {
   const [isDayDrawerOpen, setIsDayDrawerOpen] = useState(false);
   const [drawerDate, setDrawerDate] = useState<Date | null>(null);
   const { signOut, profile } = useAuth();
+  const navigate = useNavigate();
 
   const { data: profiles = [] } = useQuery({
     queryKey: ["profiles"],
@@ -116,8 +118,22 @@ const Calendar = () => {
                 Add Event
               </Button>
 
-              <Button variant="ghost" size="icon" onClick={signOut} aria-label="Sign out">
-                <LogOut className="h-5 w-5" />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => navigate("/projektai")}
+              >
+                <FolderKanban className="mr-2 h-4 w-4" />
+                Projektai
+              </Button>
+
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={signOut}
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                Atsijungti
               </Button>
             </div>
           </div>

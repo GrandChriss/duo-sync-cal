@@ -76,6 +76,47 @@ export type Database = {
         }
         Relationships: []
       }
+      projects: {
+        Row: {
+          completed_stages: string[] | null
+          created_at: string | null
+          deadline: string
+          description: string | null
+          id: string
+          name: string
+          urgency: string
+          user_id: string | null
+        }
+        Insert: {
+          completed_stages?: string[] | null
+          created_at?: string | null
+          deadline: string
+          description?: string | null
+          id?: string
+          name: string
+          urgency: string
+          user_id?: string | null
+        }
+        Update: {
+          completed_stages?: string[] | null
+          created_at?: string | null
+          deadline?: string
+          description?: string | null
+          id?: string
+          name?: string
+          urgency?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
