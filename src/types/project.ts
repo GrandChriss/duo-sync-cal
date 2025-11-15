@@ -13,10 +13,14 @@ export type ProjectUrgency = "Mažas" | "Vidutinis" | "Aukštas";
 export interface Project {
   id: string;
   name: string;
-  description: string | null;
+  customer_name: string | null;
+  customer_address: string | null;
+  customer_phone: string | null;
+  customer_additional_info: string | null;
   completed_stages: string[];
   deadline: string;
   urgency: ProjectUrgency;
-  user_id: string;
+  project_price: number | null;
+  expenses_price: number | null;
   created_at: string;
 }
