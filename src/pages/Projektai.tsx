@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -7,12 +7,14 @@ import { useAuth } from "@/contexts/AuthContext";
 import { ProjectModal } from "@/components/project/ProjectModal";
 import { ProjectBoard } from "@/components/project/ProjectBoard";
 import { useNavigate } from "react-router-dom";
-import type { Project } from "@/types/project";
-import type { Profile } from "@/types/calendar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { Project, ProjectUrgency } from "@/types/project";
 
 const Projektai = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [filterUrgency, setFilterUrgency] = useState<string>("all");
+  const [sortBy, setSortBy] = useState<string>("created_at");
   const { signOut, profile } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -29,17 +31,31 @@ const Projektai = () => {
     },
   });
 
-  const { data: profiles = [] } = useQuery({
-    queryKey: ["profiles"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .order("full_name");
-      if (error) throw error;
-      return data as Profile[];
-    },
-  });
+  const filteredAndSortedProjects = useMemo(() => {
+    let filtered = projects;
+
+    // Filter by urgency
+    if (filterUrgency !== "all") {
+      filtered = filtered.filter((project) => project.urgency === filterUrgency);
+    }
+
+    // Sort
+    const sorted = [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case "created_at":
+          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+        case "deadline":
+          return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+        case "urgency":
+          const urgencyOrder: Record<ProjectUrgency, number> = { "Aukštas": 3, "Vidutinis": 2, "Mažas": 1 };
+          return urgencyOrder[b.urgency as ProjectUrgency] - urgencyOrder[a.urgency as ProjectUrgency];
+        default:
+          return 0;
+      }
+    });
+
+    return sorted;
+  }, [projects, filterUrgency, sortBy]);
 
   const deleteProjectMutation = useMutation({
     mutationFn: async (projectId: string) => {
@@ -103,30 +119,64 @@ const Projektai = () => {
       </header>
 
       <main className="mx-auto max-w-[1600px] px-6 py-6">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold">Visi Projektai</h2>
-          <Button onClick={handleAddProject}>
-            <Plus className="mr-2 h-4 w-4" />
-            Naujas Projektas
-          </Button>
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-2xl font-semibold">Visi Projektai</h2>
+            <Button onClick={handleAddProject}>
+              <Plus className="mr-2 h-4 w-4" />
+              Naujas Projektas
+            </Button>
+          </div>
+
+          <div className="flex gap-3">
+            <div className="w-48">
+              <Select value={filterUrgency} onValueChange={setFilterUrgency}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Filtruoti pagal skubumą" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Visi</SelectItem>
+                  <SelectItem value="Aukštas">Aukštas</SelectItem>
+                  <SelectItem value="Vidutinis">Vidutinis</SelectItem>
+                  <SelectItem value="Mažas">Mažas</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="w-48">
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Rūšiuoti pagal" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="created_at">Sukūrimo data</SelectItem>
+                  <SelectItem value="deadline">Terminas</SelectItem>
+                  <SelectItem value="urgency">Skubumas</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
         </div>
 
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
             <p className="text-muted-foreground">Kraunama...</p>
           </div>
-        ) : projects.length === 0 ? (
+        ) : filteredAndSortedProjects.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
-            <p className="mb-4 text-muted-foreground">Projektų nerasta</p>
-            <Button onClick={handleAddProject}>
-              <Plus className="mr-2 h-4 w-4" />
-              Sukurti pirmą projektą
-            </Button>
+            <p className="mb-4 text-muted-foreground">
+              {projects.length === 0 ? "Projektų nerasta" : "Nerasta projektų pagal pasirinktus filtrus"}
+            </p>
+            {projects.length === 0 && (
+              <Button onClick={handleAddProject}>
+                <Plus className="mr-2 h-4 w-4" />
+                Sukurti pirmą projektą
+              </Button>
+            )}
           </div>
         ) : (
           <ProjectBoard
-            projects={projects}
-            profiles={profiles}
+            projects={filteredAndSortedProjects}
             onEdit={handleEditProject}
             onDelete={handleDeleteProject}
           />
@@ -140,7 +190,6 @@ const Projektai = () => {
           setSelectedProject(null);
         }}
         project={selectedProject}
-        profiles={profiles}
       />
     </div>
   );

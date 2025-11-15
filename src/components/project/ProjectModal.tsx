@@ -24,45 +24,60 @@ interface ProjectModalProps {
   open: boolean;
   onClose: () => void;
   project: Project | null;
-  profiles: Profile[];
 }
 
-export const ProjectModal = ({ open, onClose, project, profiles }: ProjectModalProps) => {
+export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
+  const [customerName, setCustomerName] = useState("");
+  const [customerAddress, setCustomerAddress] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [customerAdditionalInfo, setCustomerAdditionalInfo] = useState("");
   const [completedStages, setCompletedStages] = useState<string[]>([]);
   const [deadline, setDeadline] = useState<Date | undefined>();
   const [urgency, setUrgency] = useState<ProjectUrgency>("Vidutinis");
-  const [assignedUserId, setAssignedUserId] = useState<string>("");
+  const [projectPrice, setProjectPrice] = useState("");
+  const [expensesPrice, setExpensesPrice] = useState("");
 
   useEffect(() => {
     if (project) {
       setName(project.name);
-      setDescription(project.description || "");
+      setCustomerName(project.customer_name || "");
+      setCustomerAddress(project.customer_address || "");
+      setCustomerPhone(project.customer_phone || "");
+      setCustomerAdditionalInfo(project.customer_additional_info || "");
       setCompletedStages(project.completed_stages || []);
       setDeadline(project.deadline ? new Date(project.deadline) : undefined);
       setUrgency(project.urgency);
-      setAssignedUserId(project.user_id);
+      setProjectPrice(project.project_price?.toString() || "");
+      setExpensesPrice(project.expenses_price?.toString() || "");
     } else {
       setName("");
-      setDescription("");
+      setCustomerName("");
+      setCustomerAddress("");
+      setCustomerPhone("");
+      setCustomerAdditionalInfo("");
       setCompletedStages([]);
       setDeadline(undefined);
       setUrgency("Vidutinis");
-      setAssignedUserId(user?.id || "");
+      setProjectPrice("");
+      setExpensesPrice("");
     }
-  }, [project, user]);
+  }, [project]);
 
   const mutation = useMutation({
     mutationFn: async (data: {
       name: string;
-      description: string;
+      customer_name: string;
+      customer_address: string;
+      customer_phone: string;
+      customer_additional_info: string;
       completed_stages: string[];
       deadline: string;
       urgency: ProjectUrgency;
-      user_id: string;
+      project_price: number | null;
+      expenses_price: number | null;
     }) => {
       if (project) {
         const { error } = await supabase
@@ -87,18 +102,22 @@ export const ProjectModal = ({ open, onClose, project, profiles }: ProjectModalP
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !deadline || !assignedUserId) {
-      toast.error("Užpildykite visus laukus");
+    if (!name.trim() || !deadline) {
+      toast.error("Užpildykite visus privalomus laukus");
       return;
     }
 
     mutation.mutate({
       name: name.trim(),
-      description: description.trim(),
+      customer_name: customerName.trim(),
+      customer_address: customerAddress.trim(),
+      customer_phone: customerPhone.trim(),
+      customer_additional_info: customerAdditionalInfo.trim(),
       completed_stages: completedStages,
       deadline: format(deadline, "yyyy-MM-dd"),
       urgency,
-      user_id: assignedUserId,
+      project_price: projectPrice ? parseFloat(projectPrice) : null,
+      expenses_price: expensesPrice ? parseFloat(expensesPrice) : null,
     });
   };
 
@@ -129,31 +148,47 @@ export const ProjectModal = ({ open, onClose, project, profiles }: ProjectModalP
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="description">Aprašymas</Label>
-            <Textarea
-              id="description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Įveskite projekto aprašymą"
-              rows={3}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="assignee">Priskirtas *</Label>
-            <Select value={assignedUserId} onValueChange={setAssignedUserId}>
-              <SelectTrigger>
-                <SelectValue placeholder="Pasirinkite vartotoją" />
-              </SelectTrigger>
-              <SelectContent>
-                {profiles.map((profile) => (
-                  <SelectItem key={profile.id} value={profile.id}>
-                    {profile.full_name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <div className="space-y-3">
+            <Label className="text-base font-semibold">Užsakovas</Label>
+            <div className="space-y-3 pl-2">
+              <div className="space-y-2">
+                <Label htmlFor="customerName">Vardas</Label>
+                <Input
+                  id="customerName"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="Įveskite užsakovo vardą"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="customerAddress">Adresas</Label>
+                <Input
+                  id="customerAddress"
+                  value={customerAddress}
+                  onChange={(e) => setCustomerAddress(e.target.value)}
+                  placeholder="Įveskite adresą"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="customerPhone">Telefono numeris</Label>
+                <Input
+                  id="customerPhone"
+                  value={customerPhone}
+                  onChange={(e) => setCustomerPhone(e.target.value)}
+                  placeholder="Įveskite telefono numerį"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="customerAdditionalInfo">Papildoma info</Label>
+                <Textarea
+                  id="customerAdditionalInfo"
+                  value={customerAdditionalInfo}
+                  onChange={(e) => setCustomerAdditionalInfo(e.target.value)}
+                  placeholder="Įveskite papildomą informaciją"
+                  rows={2}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="space-y-3">
@@ -217,6 +252,32 @@ export const ProjectModal = ({ open, onClose, project, profiles }: ProjectModalP
                   <SelectItem value="Aukštas">Aukštas</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="projectPrice">Projekto kaina (€)</Label>
+              <Input
+                id="projectPrice"
+                type="number"
+                step="0.01"
+                value={projectPrice}
+                onChange={(e) => setProjectPrice(e.target.value)}
+                placeholder="0.00"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="expensesPrice">Išlaidos (€)</Label>
+              <Input
+                id="expensesPrice"
+                type="number"
+                step="0.01"
+                value={expensesPrice}
+                onChange={(e) => setExpensesPrice(e.target.value)}
+                placeholder="0.00"
+              />
             </div>
           </div>
 

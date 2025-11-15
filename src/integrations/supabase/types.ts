@@ -80,30 +80,45 @@ export type Database = {
         Row: {
           completed_stages: string[] | null
           created_at: string | null
+          customer_additional_info: string | null
+          customer_address: string | null
+          customer_name: string | null
+          customer_phone: string | null
           deadline: string
-          description: string | null
+          expenses_price: number | null
           id: string
           name: string
+          project_price: number | null
           urgency: string
           user_id: string | null
         }
         Insert: {
           completed_stages?: string[] | null
           created_at?: string | null
+          customer_additional_info?: string | null
+          customer_address?: string | null
+          customer_name?: string | null
+          customer_phone?: string | null
           deadline: string
-          description?: string | null
+          expenses_price?: number | null
           id?: string
           name: string
+          project_price?: number | null
           urgency: string
           user_id?: string | null
         }
         Update: {
           completed_stages?: string[] | null
           created_at?: string | null
+          customer_additional_info?: string | null
+          customer_address?: string | null
+          customer_name?: string | null
+          customer_phone?: string | null
           deadline?: string
-          description?: string | null
+          expenses_price?: number | null
           id?: string
           name?: string
+          project_price?: number | null
           urgency?: string
           user_id?: string | null
         }
