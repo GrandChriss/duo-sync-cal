@@ -1,7 +1,12 @@
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { Profile } from "@/types/calendar";
 
 interface FilterBarProps {
@@ -19,31 +24,22 @@ export const FilterBar = ({
   searchQuery,
   onSearchChange,
 }: FilterBarProps) => {
-  const assigneeOptions = ["All", ...profiles.map(p => p.id)];
-  const getDisplayName = (id: string) => {
-    if (id === "All") return "All";
-    return profiles.find(p => p.id === id)?.full_name || id;
-  };
-
   return (
     <div className="flex flex-wrap items-center gap-4">
       {/* Assignee Filter */}
-      <div className="flex gap-1 rounded-lg border border-border p-1">
-        {assigneeOptions.map((option) => (
-          <Button
-            key={option}
-            variant="ghost"
-            size="sm"
-            onClick={() => onAssigneeChange(option)}
-            className={cn(
-              "h-8 px-3 text-xs",
-              selectedAssignee === option && "bg-accent"
-            )}
-          >
-            {getDisplayName(option)}
-          </Button>
-        ))}
-      </div>
+      <Select value={selectedAssignee} onValueChange={onAssigneeChange}>
+        <SelectTrigger className="w-[180px] h-8 text-xs">
+          <SelectValue placeholder="Filter by user" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="All">All Users</SelectItem>
+          {profiles.map((profile) => (
+            <SelectItem key={profile.id} value={profile.id}>
+              {profile.full_name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
       {/* Search */}
       <div className="relative flex-1 max-w-xs">
