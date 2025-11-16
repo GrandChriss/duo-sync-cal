@@ -101,14 +101,14 @@ export const DayCell = ({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
           {[0, 1, 2].map((colIndex) => (
-            <div key={colIndex} className="space-y-1">
+            <div key={colIndex} className="space-y-1 flex-1">
               {visibleEvents
                 .slice(colIndex * 5, (colIndex + 1) * 5)
                 .map((event, idx) => (
                   <div
                     key={event.id}
                     className={cn(
-                      "h-1 rounded-full transition-all",
+                      "h-1 rounded-full transition-all w-[90%]",
                       getUrgencyColor(event.urgency),
                       "group-hover:h-1.5"
                     )}
