@@ -130,7 +130,7 @@ const Projektai = () => {
         <div className="mb-4 md:mb-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
             <h2 className="text-xl md:text-2xl font-semibold">
-              {showArchived ? "Archyvuoti Projektai" : "Aktyvūs projektai"}
+              {showArchived ? "Archyvuoti projektai" : "Aktyvūs projektai"}
             </h2>
             <div className="flex gap-2 w-full sm:w-auto">
               <Button 
