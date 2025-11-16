@@ -71,7 +71,7 @@ export const DayCell = ({
     <button
       onClick={() => onDayClick(date)}
       className={cn(
-        "min-h-[120px] border-border p-2 transition-colors hover:bg-calendar-hover w-full text-left group",
+        "min-h-[100px] md:min-h-[110px] lg:min-h-[120px] border-border p-2 transition-colors hover:bg-calendar-hover w-full text-left group",
         !isLastInRow && "border-r",
         !isLastRow && "border-b",
         !isCurrentMonth && "bg-muted/20",
@@ -91,15 +91,15 @@ export const DayCell = ({
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5 md:gap-2">
           <div className="space-y-1">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-1 rounded-full bg-muted/50 animate-pulse" />
+              <div key={i} className="h-1 rounded-full bg-muted/50 animate-pulse w-[90%]" />
             ))}
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5 md:gap-2">
           {[0, 1, 2].map((colIndex) => (
             <div key={colIndex} className="space-y-1 flex-1">
               {visibleEvents
