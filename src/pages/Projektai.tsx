@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Plus, LogOut, Calendar, Archive } from "lucide-react";
+import { Plus, LogOut, Calendar, Archive, User } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { ProjectModal } from "@/components/project/ProjectModal";
 import { ProjectBoard } from "@/components/project/ProjectBoard";
@@ -97,10 +97,13 @@ const Projektai = () => {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 md:gap-4 min-w-0">
               <h1 className="text-sm md:text-xl font-semibold truncate">Innova projektai</h1>
-              {profile && !isMobile && (
-                <span className="text-sm text-muted-foreground truncate">
-                  {profile.full_name}
-                </span>
+              {profile && (
+                <div className="flex items-center gap-2">
+                  <User className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm text-muted-foreground truncate">
+                    {profile.full_name}
+                  </span>
+                </div>
               )}
             </div>
 
