@@ -72,30 +72,32 @@ export const DayDrawer = ({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="mt-6 space-y-4">
-          <Button onClick={() => onAddEvent(date)} className="w-full">
+        <div className="mt-6 flex flex-col gap-4 overflow-hidden">
+          <Button onClick={() => onAddEvent(date)} className="w-full flex-shrink-0">
             <Plus className="mr-2 h-4 w-4" />
             Add Event
           </Button>
 
-          {isLoading ? (
-            <div className="space-y-2">
-              <div className="h-12 rounded bg-muted/50 animate-pulse" />
-              <div className="h-12 rounded bg-muted/50 animate-pulse" />
-              <div className="h-12 rounded bg-muted/50 animate-pulse" />
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {filteredEvents.map((event) => (
-                <div key={event.id} className="rounded-lg border border-border bg-card p-3">
-                  <EventPill event={event} onClick={() => onEditEvent(event)} />
-                  {event.description && (
-                    <p className="mt-2 text-xs text-muted-foreground">{event.description}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="overflow-y-auto flex-1 pr-2">
+            {isLoading ? (
+              <div className="space-y-2">
+                <div className="h-12 rounded bg-muted/50 animate-pulse" />
+                <div className="h-12 rounded bg-muted/50 animate-pulse" />
+                <div className="h-12 rounded bg-muted/50 animate-pulse" />
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {filteredEvents.map((event) => (
+                  <div key={event.id} className="rounded-lg border border-border bg-card p-3">
+                    <EventPill event={event} onClick={() => onEditEvent(event)} />
+                    {event.description && (
+                      <p className="mt-2 text-xs text-muted-foreground">{event.description}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </SheetContent>
     </Sheet>
