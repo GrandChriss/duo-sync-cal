@@ -23,4 +23,5 @@ export interface Project {
   project_price: number | null;
   expenses_price: number | null;
   created_at: string;
+  archived: boolean;
 }
