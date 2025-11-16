@@ -96,7 +96,7 @@ const Projektai = () => {
         <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-3 md:py-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 md:gap-4 min-w-0">
-              <h1 className="text-lg md:text-xl font-semibold truncate">Projektai</h1>
+              <h1 className="text-sm md:text-xl font-semibold truncate">Innova projektai</h1>
               {profile && !isMobile && (
                 <span className="text-sm text-muted-foreground truncate">
                   {profile.full_name}
