@@ -133,11 +133,11 @@ const Projektai = () => {
 
       <main className="mx-auto max-w-[1600px] px-4 md:px-6 py-4 md:py-6">
         <div className="mb-4 md:mb-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
+          <div className="flex flex-row items-center justify-between gap-3 mb-4">
             <h2 className="text-xl md:text-2xl font-semibold">
               {showArchived ? "Archyvuoti projektai" : "Aktyvūs projektai"}
             </h2>
-            <div className="flex gap-2 w-full sm:w-auto">
+            <div className="flex gap-2">
               <Button 
                 onClick={handleAddProject}
                 size="icon"
