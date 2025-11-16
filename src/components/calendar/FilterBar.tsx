@@ -1,8 +1,6 @@
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { Profile } from "@/types/calendar";
 
@@ -12,8 +10,6 @@ interface FilterBarProps {
   onAssigneeChange: (assignee: string) => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
-  showHighUrgencyOnly: boolean;
-  onHighUrgencyToggle: (show: boolean) => void;
 }
 
 export const FilterBar = ({
@@ -22,8 +18,6 @@ export const FilterBar = ({
   onAssigneeChange,
   searchQuery,
   onSearchChange,
-  showHighUrgencyOnly,
-  onHighUrgencyToggle,
 }: FilterBarProps) => {
   const assigneeOptions = ["All", ...profiles.map(p => p.id)];
   const getDisplayName = (id: string) => {
@@ -61,18 +55,6 @@ export const FilterBar = ({
           onChange={(e) => onSearchChange(e.target.value)}
           className="h-8 pl-9 text-xs"
         />
-      </div>
-
-      {/* High Urgency Toggle */}
-      <div className="flex items-center gap-2">
-        <Switch
-          id="high-urgency"
-          checked={showHighUrgencyOnly}
-          onCheckedChange={onHighUrgencyToggle}
-        />
-        <Label htmlFor="high-urgency" className="text-xs font-medium cursor-pointer">
-          High urgency only
-        </Label>
       </div>
     </div>
   );
