@@ -166,19 +166,19 @@ export const DayCell = ({
           {/* Mobile: show if more than 5 events */}
           {filteredEvents.length > 5 && (
             <div className="md:hidden mt-2 text-[10px] leading-tight text-muted-foreground text-center">
-              +{filteredEvents.length - 5} more
+              +{filteredEvents.length - 5}
             </div>
           )}
           {/* Tablet: show if more than 10 events */}
           {filteredEvents.length > 10 && (
             <div className="hidden md:block lg:hidden mt-2 text-[10px] leading-tight text-muted-foreground text-center">
-              +{filteredEvents.length - 10} more
+              +{filteredEvents.length - 10}
             </div>
           )}
           {/* Desktop: show if more than 15 events */}
           {filteredEvents.length > 15 && (
             <div className="hidden lg:block mt-2 text-[10px] leading-tight text-muted-foreground text-center">
-              +{filteredEvents.length - 15} more
+              +{filteredEvents.length - 15}
             </div>
           )}
         </>
