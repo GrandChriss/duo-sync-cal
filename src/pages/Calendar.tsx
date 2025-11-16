@@ -77,10 +77,10 @@ const Calendar = () => {
               <div className="flex items-center gap-2">
                 
                 <h1 className="text-sm md:text-xl font-semibold truncate">
-                  {isMobile ? "Innova" : "Innova Workstation"}
+                  Innova Workstation
                 </h1>
               </div>
-              {profile && !isMobile && <div className="flex items-center gap-2">
+              {profile && <div className="flex items-center gap-2">
                   <User className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm text-muted-foreground truncate">
                     {profile.full_name}
