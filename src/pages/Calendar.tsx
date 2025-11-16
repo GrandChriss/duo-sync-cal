@@ -11,6 +11,7 @@ import { DayDrawer } from "@/components/calendar/DayDrawer";
 import { UrgencyLegend } from "@/components/calendar/UrgencyLegend";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { useIsMobile } from "@/hooks/use-mobile";
 import type { Event, Profile } from "@/types/calendar";
 
 const Calendar = () => {
@@ -25,6 +26,7 @@ const Calendar = () => {
   const [drawerDate, setDrawerDate] = useState<Date | null>(null);
   const { signOut, profile } = useAuth();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   const { data: profiles = [] } = useQuery({
     queryKey: ["profiles"],
@@ -76,64 +78,74 @@ const Calendar = () => {
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-border bg-card">
-        <div className="mx-auto max-w-[1600px] px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <h1 className="text-xl font-semibold">Shared To-Do Calendar</h1>
-              {profile && (
-                <span className="text-sm text-muted-foreground">
+        <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-3 md:py-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 md:gap-4 min-w-0">
+              <h1 className="text-sm md:text-xl font-semibold truncate">
+                {isMobile ? "Calendar" : "Shared To-Do Calendar"}
+              </h1>
+              {profile && !isMobile && (
+                <span className="text-sm text-muted-foreground truncate">
                   {profile.full_name}
                 </span>
               )}
             </div>
             
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1 md:gap-4">
               {/* Month Navigation */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 md:gap-2">
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={handlePreviousMonth}
                   aria-label="Previous month"
+                  className="h-8 w-8 md:h-10 md:w-10"
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
                 </Button>
-                <span className="min-w-[160px] text-center text-sm font-medium">
-                  {format(currentDate, "MMMM yyyy")}
+                <span className="min-w-[100px] md:min-w-[160px] text-center text-xs md:text-sm font-medium">
+                  {format(currentDate, isMobile ? "MMM yy" : "MMMM yyyy")}
                 </span>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={handleNextMonth}
                   aria-label="Next month"
+                  className="h-8 w-8 md:h-10 md:w-10"
                 >
-                  <ChevronRight className="h-5 w-5" />
+                  <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
                 </Button>
               </div>
 
-              <UrgencyLegend />
+              {!isMobile && <UrgencyLegend />}
 
-              <Button onClick={() => handleAddEvent()}>
-                <Plus className="mr-2 h-4 w-4" />
-                Add Event
+              <Button 
+                onClick={() => handleAddEvent()}
+                size={isMobile ? "icon" : "default"}
+                className={isMobile ? "h-8 w-8" : ""}
+              >
+                <Plus className="h-4 w-4" />
+                {!isMobile && <span className="ml-2">Add Event</span>}
               </Button>
 
               <Button
                 variant="outline"
-                size="sm"
+                size={isMobile ? "icon" : "sm"}
                 onClick={() => navigate("/projektai")}
+                className={isMobile ? "h-8 w-8" : ""}
               >
-                <FolderKanban className="mr-2 h-4 w-4" />
-                Projektai
+                <FolderKanban className="h-4 w-4" />
+                {!isMobile && <span className="ml-2">Projektai</span>}
               </Button>
 
               <Button
                 variant="outline"
-                size="sm"
+                size={isMobile ? "icon" : "sm"}
                 onClick={signOut}
+                className={isMobile ? "h-8 w-8" : ""}
               >
-                <LogOut className="mr-2 h-4 w-4" />
-                Atsijungti
+                <LogOut className="h-4 w-4" />
+                {!isMobile && <span className="ml-2">Atsijungti</span>}
               </Button>
             </div>
           </div>
@@ -142,7 +154,7 @@ const Calendar = () => {
 
       {/* Filter Bar */}
       <div className="border-b border-border bg-card">
-        <div className="mx-auto max-w-[1600px] px-6 py-3">
+        <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-3">
           <FilterBar
             profiles={profiles}
             selectedAssignee={selectedAssignee}
@@ -156,7 +168,7 @@ const Calendar = () => {
       </div>
 
       {/* Calendar Grid */}
-      <main className="mx-auto max-w-[1600px] p-6">
+      <main className="mx-auto max-w-[1600px] p-3 md:p-6">
         <CalendarGrid
           currentDate={currentDate}
           profiles={profiles}

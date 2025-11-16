@@ -100,6 +100,24 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
     },
   });
 
+  const archiveMutation = useMutation({
+    mutationFn: async (projectId: string) => {
+      const { error } = await supabase
+        .from("projects")
+        .update({ archived: true })
+        .eq("id", projectId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast.success("Projektas užbaigtas ir perkeltas į archyvą");
+      onClose();
+    },
+    onError: (error) => {
+      toast.error("Klaida: " + error.message);
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !deadline) {
@@ -126,6 +144,21 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
       prev.includes(stage) ? prev.filter((s) => s !== stage) : [...prev, stage]
     );
   };
+
+  const handleArchive = () => {
+    if (!project) return;
+    
+    if (completedStages.length !== PROJECT_STAGES.length) {
+      toast.error("Užbaikite visus etapus prieš archyvuodami projektą");
+      return;
+    }
+
+    if (confirm("Ar tikrai norite užbaigti šį projektą ir perkelti į archyvą?")) {
+      archiveMutation.mutate(project.id);
+    }
+  };
+
+  const allStagesCompleted = completedStages.length === PROJECT_STAGES.length;
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -281,13 +314,28 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-4">
-            <Button type="button" variant="outline" onClick={onClose}>
-              Atšaukti
-            </Button>
-            <Button type="submit" disabled={mutation.isPending}>
-              {mutation.isPending ? "Saugoma..." : project ? "Atnaujinti" : "Sukurti"}
-            </Button>
+          <div className="flex justify-between gap-2 pt-4">
+            <div>
+              {project && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleArchive}
+                  disabled={!allStagesCompleted || archiveMutation.isPending}
+                  className="bg-green-500/10 text-green-600 border-green-500/20 hover:bg-green-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {archiveMutation.isPending ? "Užbaigiama..." : "Užbaigti"}
+                </Button>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <Button type="button" variant="outline" onClick={onClose}>
+                Atšaukti
+              </Button>
+              <Button type="submit" disabled={mutation.isPending}>
+                {mutation.isPending ? "Saugoma..." : project ? "Atnaujinti" : "Sukurti"}
+              </Button>
+            </div>
           </div>
         </form>
       </DialogContent>

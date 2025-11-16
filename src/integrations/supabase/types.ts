@@ -78,6 +78,7 @@ export type Database = {
       }
       projects: {
         Row: {
+          archived: boolean
           completed_stages: string[] | null
           created_at: string | null
           customer_additional_info: string | null
@@ -93,6 +94,7 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          archived?: boolean
           completed_stages?: string[] | null
           created_at?: string | null
           customer_additional_info?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          archived?: boolean
           completed_stages?: string[] | null
           created_at?: string | null
           customer_additional_info?: string | null
