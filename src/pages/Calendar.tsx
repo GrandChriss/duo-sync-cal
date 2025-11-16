@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { ChevronLeft, ChevronRight, Plus, LogOut, FolderKanban, CalendarDays } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, LogOut, FolderKanban, CalendarDays, User } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -80,9 +80,12 @@ const Calendar = () => {
                   {isMobile ? "Innova" : "Innova Workstation"}
                 </h1>
               </div>
-              {profile && !isMobile && <span className="text-sm text-muted-foreground truncate">
-                  {profile.full_name}
-                </span>}
+              {profile && !isMobile && <div className="flex items-center gap-2">
+                  <User className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm text-muted-foreground truncate">
+                    {profile.full_name}
+                  </span>
+                </div>}
             </div>
             
             <div className="flex items-center gap-1 md:gap-2">
