@@ -8,9 +8,9 @@ import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 
 const authSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
-  fullName: z.string().min(2, "Full name must be at least 2 characters").optional(),
+  email: z.string().email("Neteisingas el. pašto adresas"),
+  password: z.string().min(6, "Slaptažodis turi būti bent 6 simbolių"),
+  fullName: z.string().min(2, "Vardas ir pavardė turi būti bent 2 simbolių").optional(),
 });
 
 const Auth = () => {
@@ -39,20 +39,20 @@ const Auth = () => {
 
       if (error) {
         toast({
-          title: "Error",
+          title: "Klaida",
           description: error.message,
           variant: "destructive",
         });
       } else {
         toast({
-          title: "Success",
-          description: isLogin ? "Logged in successfully" : "Account created successfully",
+          title: "Sėkmingai",
+          description: isLogin ? "Sėkmingai prisijungta" : "Paskyra sukurta sėkmingai",
         });
       }
     } catch (error) {
       if (error instanceof z.ZodError) {
         toast({
-          title: "Validation Error",
+          title: "Validacijos klaida",
           description: error.errors[0].message,
           variant: "destructive",
         });
@@ -66,22 +66,22 @@ const Auth = () => {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>{isLogin ? "Welcome Back" : "Create Account"}</CardTitle>
+          <CardTitle>{isLogin ? "Sveiki sugrįžę" : "Sukurti paskyrą"}</CardTitle>
           <CardDescription>
             {isLogin
-              ? "Sign in to access your shared calendar"
-              : "Sign up to start using the shared calendar"}
+              ? "Prisijunkite, kad pasiektumėte bendrą kalendorių"
+              : "Užsiregistruokite, kad pradėtumėte naudoti bendrą kalendorių"}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             {!isLogin && (
               <div className="space-y-2">
-                <Label htmlFor="fullName">Full Name</Label>
+                <Label htmlFor="fullName">Vardas ir pavardė</Label>
                 <Input
                   id="fullName"
                   type="text"
-                  placeholder="Enter your full name"
+                  placeholder="Įveskite vardą ir pavardę"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required={!isLogin}
@@ -90,11 +90,11 @@ const Auth = () => {
             )}
             
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">El. paštas</Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="Enter your email"
+                placeholder="Įveskite el. paštą"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -102,11 +102,11 @@ const Auth = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Slaptažodis</Label>
               <Input
                 id="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="Įveskite slaptažodį"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -114,7 +114,7 @@ const Auth = () => {
             </div>
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Loading..." : isLogin ? "Sign In" : "Sign Up"}
+              {loading ? "Kraunama..." : isLogin ? "Prisijungti" : "Registruotis"}
             </Button>
 
             <Button
@@ -124,8 +124,8 @@ const Auth = () => {
               onClick={() => setIsLogin(!isLogin)}
             >
               {isLogin
-                ? "Don't have an account? Sign up"
-                : "Already have an account? Sign in"}
+                ? "Neturite paskyros? Registruotis"
+                : "Jau turite paskyrą? Prisijungti"}
             </Button>
           </form>
         </CardContent>
