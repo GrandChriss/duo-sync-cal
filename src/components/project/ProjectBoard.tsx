@@ -140,7 +140,7 @@ export const ProjectBoard = ({
 
                     {/* Stages */}
                     <div className="mb-4">
-                      <h4 className="text-sm font-semibold mb-2">Įvykdymo Etapai</h4>
+                      <h4 className="text-sm font-semibold mb-2">Etapai</h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                         {PROJECT_STAGES.map((stage, index) => {
                     const isCompleted = project.completed_stages.includes(stage);
