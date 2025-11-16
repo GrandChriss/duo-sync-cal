@@ -90,12 +90,12 @@ const Calendar = () => {
             
             <div className="flex items-center gap-1 md:gap-2">
               {/* Projects Button */}
-              <Button variant="outline" onClick={() => navigate("/projektai")} size="icon" className="h-8 w-8 md:h-10 md:w-10" aria-label="Projects">
+              <Button variant="outline" onClick={() => navigate("/projektai")} size="icon" className="h-9 w-9 md:h-11 md:w-11" aria-label="Projects">
                 <FolderKanban className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
 
               {/* Logout Button */}
-              <Button variant="outline" onClick={signOut} size="icon" className="h-8 w-8 md:h-10 md:w-10" aria-label="Logout">
+              <Button variant="outline" onClick={signOut} size="icon" className="h-9 w-9 md:h-11 md:w-11" aria-label="Logout">
                 <LogOut className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
             </div>
