@@ -78,7 +78,7 @@ export const DayCell = ({
         isToday(date) && "bg-calendar-today/5"
       )}
     >
-      <div className="mb-2 flex h-7 w-full items-center justify-center text-sm">
+      <div className="flex h-7 w-full items-center justify-center text-sm mb-1.5">
         <span
           className={cn(
             "font-medium flex h-7 w-7 items-center justify-center",
