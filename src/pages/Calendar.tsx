@@ -77,7 +77,7 @@ const Calendar = () => {
               <div className="flex items-center gap-2">
                 
                 <h1 className="text-sm md:text-xl font-semibold truncate">
-                  Innova Workstation
+                  Innova kalendorius
                 </h1>
               </div>
               {profile && <div className="flex items-center gap-2">
