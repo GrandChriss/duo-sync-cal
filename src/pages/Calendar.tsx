@@ -89,11 +89,6 @@ const Calendar = () => {
             </div>
             
             <div className="flex items-center gap-1 md:gap-2">
-              {/* Add Event Button */}
-              <Button onClick={() => handleAddEvent()} size="icon" className="h-8 w-8 md:h-10 md:w-10" aria-label="Add event">
-                <Plus className="h-4 w-4 md:h-5 md:w-5" />
-              </Button>
-
               {/* Projects Button */}
               <Button variant="outline" onClick={() => navigate("/projektai")} size="icon" className="h-8 w-8 md:h-10 md:w-10" aria-label="Projects">
                 <FolderKanban className="h-4 w-4 md:h-5 md:w-5" />
@@ -130,7 +125,10 @@ const Calendar = () => {
               <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>
-          <div className="flex-1 flex justify-end">
+          <div className="flex-1 flex justify-end gap-2">
+            <Button variant="outline" size="icon" onClick={() => handleAddEvent()} aria-label="Add event" className="h-8 w-8 md:h-10 md:w-10">
+              <Plus className="h-4 w-4 md:h-5 md:w-5" />
+            </Button>
             <Button variant="outline" size="icon" onClick={() => setCurrentDate(new Date())} aria-label="Go to today" className="h-8 w-8 md:h-10 md:w-10">
               <CalendarDays className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
