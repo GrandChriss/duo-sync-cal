@@ -99,12 +99,13 @@ export const DayCell = ({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5 md:gap-2">
-          {[0, 1, 2].map((colIndex) => (
-            <div key={colIndex} className="space-y-1 flex-1">
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5 md:gap-2">
+            {/* Column 1 - visible on all devices */}
+            <div className="space-y-1 flex-1">
               {visibleEvents
-                .slice(colIndex * 5, (colIndex + 1) * 5)
-                .map((event, idx) => (
+                .slice(0, 5)
+                .map((event) => (
                   <div
                     key={event.id}
                     className={cn(
@@ -115,18 +116,72 @@ export const DayCell = ({
                   />
                 ))}
               {/* Fill empty slots to maintain layout */}
-              {[...Array(Math.max(0, 5 - visibleEvents.slice(colIndex * 5, (colIndex + 1) * 5).length))].map((_, idx) => (
+              {[...Array(Math.max(0, 5 - visibleEvents.slice(0, 5).length))].map((_, idx) => (
                 <div key={`empty-${idx}`} className="h-1" />
               ))}
             </div>
-          ))}
-        </div>
-      )}
-      
-      {filteredEvents.length > 15 && (
-        <div className="mt-2 text-xs text-muted-foreground text-center">
-          +{filteredEvents.length - 15} more
-        </div>
+
+            {/* Column 2 - visible on tablet and desktop */}
+            <div className="hidden md:block space-y-1 flex-1">
+              {visibleEvents
+                .slice(5, 10)
+                .map((event) => (
+                  <div
+                    key={event.id}
+                    className={cn(
+                      "h-1 rounded-full transition-all w-[90%]",
+                      getUrgencyColor(event.urgency)
+                    )}
+                    title={event.title}
+                  />
+                ))}
+              {/* Fill empty slots to maintain layout */}
+              {[...Array(Math.max(0, 5 - visibleEvents.slice(5, 10).length))].map((_, idx) => (
+                <div key={`empty-${idx}`} className="h-1" />
+              ))}
+            </div>
+
+            {/* Column 3 - visible only on desktop */}
+            <div className="hidden lg:block space-y-1 flex-1">
+              {visibleEvents
+                .slice(10, 15)
+                .map((event) => (
+                  <div
+                    key={event.id}
+                    className={cn(
+                      "h-1 rounded-full transition-all w-[90%]",
+                      getUrgencyColor(event.urgency)
+                    )}
+                    title={event.title}
+                  />
+                ))}
+              {/* Fill empty slots to maintain layout */}
+              {[...Array(Math.max(0, 5 - visibleEvents.slice(10, 15).length))].map((_, idx) => (
+                <div key={`empty-${idx}`} className="h-1" />
+              ))}
+            </div>
+          </div>
+          
+          {/* Show "more" count - responsive based on device */}
+          {/* Mobile: show if more than 5 events */}
+          {filteredEvents.length > 5 && (
+            <div className="md:hidden mt-2 text-xs text-muted-foreground text-center">
+              +{filteredEvents.length - 5} more
+            </div>
+          )}
+          {/* Tablet: show if more than 10 events */}
+          {filteredEvents.length > 10 && (
+            <div className="hidden md:block lg:hidden mt-2 text-xs text-muted-foreground text-center">
+              +{filteredEvents.length - 10} more
+            </div>
+          )}
+          {/* Desktop: show if more than 15 events */}
+          {filteredEvents.length > 15 && (
+            <div className="hidden lg:block mt-2 text-xs text-muted-foreground text-center">
+              +{filteredEvents.length - 15} more
+            </div>
+          )}
+        </>
       )}
     </button>
   );
