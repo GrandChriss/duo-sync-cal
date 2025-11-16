@@ -126,11 +126,11 @@ const Calendar = () => {
             </Button>
           </div>
           <div className="flex-1 flex justify-end gap-2">
-            <Button variant="outline" size="icon" onClick={() => handleAddEvent()} aria-label="Add event" className="h-8 w-8 md:h-10 md:w-10">
-              <Plus className="h-4 w-4 md:h-5 md:w-5" />
-            </Button>
             <Button variant="outline" size="icon" onClick={() => setCurrentDate(new Date())} aria-label="Go to today" className="h-8 w-8 md:h-10 md:w-10">
               <CalendarDays className="h-4 w-4 md:h-5 md:w-5" />
+            </Button>
+            <Button size="icon" onClick={() => handleAddEvent()} aria-label="Add event" className="h-8 w-8 md:h-10 md:w-10">
+              <Plus className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>
         </div>
