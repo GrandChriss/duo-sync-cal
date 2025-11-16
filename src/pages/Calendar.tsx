@@ -190,7 +190,6 @@ const Calendar = () => {
           searchQuery={searchQuery}
           showHighUrgencyOnly={false}
           onDayClick={handleDayClick}
-          onEventClick={handleEditEvent}
         />
       </main>
 
