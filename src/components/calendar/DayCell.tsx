@@ -78,12 +78,12 @@ export const DayCell = ({
         isToday(date) && "bg-calendar-today/5"
       )}
     >
-      <div className="mb-2 flex h-7 w-7 items-center justify-center rounded text-sm">
+      <div className="mb-2 flex h-7 w-full items-center justify-center text-sm">
         <span
           className={cn(
-            "font-medium",
+            "font-medium flex h-7 w-7 items-center justify-center",
             !isCurrentMonth && "text-calendar-other-month",
-            isToday(date) && "flex h-7 w-7 items-center justify-center rounded-full bg-calendar-today text-primary-foreground"
+            isToday(date) && "rounded-full bg-calendar-today text-primary-foreground"
           )}
         >
           {format(date, "d")}
@@ -165,19 +165,19 @@ export const DayCell = ({
           {/* Show "more" count - responsive based on device */}
           {/* Mobile: show if more than 5 events */}
           {filteredEvents.length > 5 && (
-            <div className="md:hidden mt-2 text-xs text-muted-foreground text-center">
+            <div className="md:hidden mt-2 text-[10px] leading-tight text-muted-foreground text-center">
               +{filteredEvents.length - 5} more
             </div>
           )}
           {/* Tablet: show if more than 10 events */}
           {filteredEvents.length > 10 && (
-            <div className="hidden md:block lg:hidden mt-2 text-xs text-muted-foreground text-center">
+            <div className="hidden md:block lg:hidden mt-2 text-[10px] leading-tight text-muted-foreground text-center">
               +{filteredEvents.length - 10} more
             </div>
           )}
           {/* Desktop: show if more than 15 events */}
           {filteredEvents.length > 15 && (
-            <div className="hidden lg:block mt-2 text-xs text-muted-foreground text-center">
+            <div className="hidden lg:block mt-2 text-[10px] leading-tight text-muted-foreground text-center">
               +{filteredEvents.length - 15} more
             </div>
           )}
