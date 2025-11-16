@@ -28,11 +28,11 @@ export const FilterBar = ({
     <div className="flex flex-wrap items-center gap-4">
       {/* Assignee Filter */}
       <Select value={selectedAssignee} onValueChange={onAssigneeChange}>
-        <SelectTrigger className="w-[180px] h-8 text-xs">
+        <SelectTrigger className="w-[80px] h-8 text-xs">
           <SelectValue placeholder="Filter by user" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="All">All Users</SelectItem>
+          <SelectItem value="All">All</SelectItem>
           {profiles.map((profile) => (
             <SelectItem key={profile.id} value={profile.id}>
               {profile.full_name}
