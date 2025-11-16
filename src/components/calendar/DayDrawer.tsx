@@ -72,7 +72,7 @@ export const DayDrawer = ({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="mt-6 flex flex-col gap-4 overflow-hidden">
+        <div className="mt-6 flex flex-col gap-4 h-[calc(100vh-12rem)]">
           <Button onClick={() => onAddEvent(date)} className="w-full flex-shrink-0">
             <Plus className="mr-2 h-4 w-4" />
             Add Event
