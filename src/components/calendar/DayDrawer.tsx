@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { lt } from "date-fns/locale";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -63,11 +64,11 @@ export const DayDrawer = ({
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent className="w-full sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>{format(date, "MMMM d, yyyy")}</SheetTitle>
+          <SheetTitle>{format(date, "MMMM d, yyyy", { locale: lt })}</SheetTitle>
           <SheetDescription>
             {filteredEvents.length === 0 
-              ? "No events for this day"
-              : `${filteredEvents.length} event${filteredEvents.length === 1 ? "" : "s"}`
+              ? "Nėra įvykių šiai dienai"
+              : `${filteredEvents.length} įvyki${filteredEvents.length === 1 ? "s" : "ai/-ų"}`
             }
           </SheetDescription>
         </SheetHeader>
@@ -75,7 +76,7 @@ export const DayDrawer = ({
         <div className="mt-6 flex flex-col gap-4 h-[calc(100vh-12rem)]">
           <Button onClick={() => onAddEvent(date)} className="w-full flex-shrink-0">
             <Plus className="mr-2 h-4 w-4" />
-            Add Event
+            Pridėti įvykį
           </Button>
 
           <div className="overflow-y-auto flex-1 pr-2">

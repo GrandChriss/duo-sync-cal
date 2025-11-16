@@ -43,9 +43,9 @@ export const EventPill = ({ event, onClick }: EventPillProps) => {
               <p className="text-xs text-muted-foreground">{event.description}</p>
             )}
             <div className="flex gap-2 text-xs">
-              <span>Assignee: {event.assignee}</span>
+              <span>Atsakingas: {event.assignee}</span>
               <span>•</span>
-              <span className="capitalize">Urgency: {event.urgency}</span>
+              <span className="capitalize">Skubumas: {event.urgency}</span>
             </div>
           </div>
         </TooltipContent>

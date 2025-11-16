@@ -11,7 +11,7 @@ interface CalendarGridProps {
   onDayClick: (date: Date) => void;
 }
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS = ["Pir", "Ant", "Tre", "Ket", "Pen", "Šeš", "Sek"];
 
 export const CalendarGrid = ({
   currentDate,

@@ -23,9 +23,9 @@ interface EventModalProps {
 }
 
 const urgencyOptions: { value: Urgency; label: string }[] = [
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
+  { value: "low", label: "Žemas" },
+  { value: "medium", label: "Vidutinis" },
+  { value: "high", label: "Aukštas" },
 ];
 
 export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: EventModalProps) => {
@@ -60,10 +60,10 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    if (!title.trim()) newErrors.title = "Title is required";
-    if (title.length > 120) newErrors.title = "Title must be less than 120 characters";
-    if (!date) newErrors.date = "Date is required";
-    if (description.length > 2000) newErrors.description = "Description must be less than 2000 characters";
+    if (!title.trim()) newErrors.title = "Pavadinimas privalomas";
+    if (title.length > 120) newErrors.title = "Pavadinimas turi būti trumpesnis nei 120 simbolių";
+    if (!date) newErrors.date = "Data privaloma";
+    if (description.length > 2000) newErrors.description = "Aprašymas turi būti trumpesnis nei 2000 simbolių";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -97,12 +97,12 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["events"] });
-      toast.success(event ? "Event updated" : "Event created");
+      toast.success(event ? "Įvykis atnaujintas" : "Įvykis sukurtas");
       onClose();
     },
     onError: (error) => {
       console.error("Save error:", error);
-      toast.error("Failed to save event");
+      toast.error("Nepavyko išsaugoti įvykio");
     },
   });
 
@@ -117,12 +117,12 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["events"] });
-      toast.success("Event deleted");
+      toast.success("Įvykis ištrintas");
       onClose();
     },
     onError: (error) => {
       console.error("Delete error:", error);
-      toast.error("Failed to delete event");
+      toast.error("Nepavyko ištrinti įvykio");
     },
   });
 
@@ -132,7 +132,7 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
   };
 
   const handleDelete = () => {
-    if (confirm("Are you sure you want to delete this event?")) {
+    if (confirm("Ar tikrai norite ištrinti šį įvykį?")) {
       deleteMutation.mutate();
     }
   };
@@ -141,22 +141,22 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle>{event ? "Edit Event" : "Add Event"}</DialogTitle>
+          <DialogTitle>{event ? "Redaguoti įvykį" : "Pridėti įvykį"}</DialogTitle>
           <DialogDescription>
-            {event ? "Update event details" : "Create a new event"}
+            {event ? "Atnaujinti įvykio informaciją" : "Sukurti naują įvykį"}
           </DialogDescription>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="title">
-              Title <span className="text-destructive">*</span>
+              Pavadinimas <span className="text-destructive">*</span>
             </Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Event title"
+              placeholder="Įvykio pavadinimas"
               maxLength={120}
               className={errors.title ? "border-destructive" : ""}
             />
@@ -167,7 +167,7 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
 
           <div className="space-y-2">
             <Label htmlFor="date">
-              Date <span className="text-destructive">*</span>
+              Data <span className="text-destructive">*</span>
             </Label>
             <Input
               id="date"
@@ -183,7 +183,7 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
 
           <div className="space-y-2">
             <Label htmlFor="assignee">
-              Assignee <span className="text-destructive">*</span>
+              Atsakingas <span className="text-destructive">*</span>
             </Label>
             <Select value={assigneeId} onValueChange={setAssigneeId}>
               <SelectTrigger id="assignee">
@@ -201,7 +201,7 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
 
           <div className="space-y-2">
             <Label>
-              Urgency <span className="text-destructive">*</span>
+              Skubumas <span className="text-destructive">*</span>
             </Label>
             <div className="flex gap-2">
               {urgencyOptions.map((option) => (
@@ -222,12 +222,12 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">Aprašymas</Label>
             <Textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Event description (optional)"
+              placeholder="Įvykio aprašymas (neprivaloma)"
               maxLength={2000}
               rows={4}
               className={errors.description ? "border-destructive" : ""}
@@ -251,10 +251,10 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
               </Button>
             )}
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              Atšaukti
             </Button>
             <Button type="submit" disabled={saveMutation.isPending}>
-              {saveMutation.isPending ? "Saving..." : event ? "Update" : "Create"}
+              {saveMutation.isPending ? "Saugoma..." : event ? "Atnaujinti" : "Sukurti"}
             </Button>
           </DialogFooter>
         </form>

@@ -29,10 +29,10 @@ export const FilterBar = ({
       {/* Assignee Filter */}
       <Select value={selectedAssignee} onValueChange={onAssigneeChange}>
         <SelectTrigger className="w-[80px] h-8 text-xs">
-          <SelectValue placeholder="Filter by user" />
+          <SelectValue placeholder="Filtruoti pagal vartotoją" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="All">All</SelectItem>
+          <SelectItem value="All">Visi</SelectItem>
           {profiles.map((profile) => (
             <SelectItem key={profile.id} value={profile.id}>
               {profile.full_name}
@@ -46,7 +46,7 @@ export const FilterBar = ({
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           type="text"
-          placeholder="Search events..."
+          placeholder="Ieškoti įvykių..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           className="h-8 pl-9 text-xs"

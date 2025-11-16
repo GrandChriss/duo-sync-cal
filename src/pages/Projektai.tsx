@@ -113,7 +113,7 @@ const Projektai = () => {
                 size="icon"
                 onClick={() => navigate("/calendar")}
                 className="h-9 w-9 md:h-11 md:w-11"
-                aria-label="Calendar"
+                aria-label="Kalendorius"
               >
                 <Calendar className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
@@ -122,7 +122,7 @@ const Projektai = () => {
                 size="icon"
                 onClick={signOut}
                 className="h-9 w-9 md:h-11 md:w-11"
-                aria-label="Logout"
+                aria-label="Atsijungti"
               >
                 <LogOut className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
@@ -142,7 +142,7 @@ const Projektai = () => {
                 onClick={handleAddProject}
                 size="icon"
                 className="h-10 w-10"
-                aria-label="Add Project"
+                aria-label="Pridėti projektą"
               >
                 <Plus className="h-5 w-5" />
               </Button>
@@ -151,7 +151,7 @@ const Projektai = () => {
                 size="icon"
                 onClick={() => setShowArchived(!showArchived)}
                 className="h-10 w-10"
-                aria-label={showArchived ? "Show Active" : "Show Archive"}
+                aria-label={showArchived ? "Rodyti aktyvius" : "Rodyti archyvą"}
               >
                 <Archive className="h-5 w-5" />
               </Button>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
+import { lt } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, Plus, LogOut, FolderKanban, CalendarDays, User } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -90,12 +91,12 @@ const Calendar = () => {
             
             <div className="flex items-center gap-1 md:gap-2">
               {/* Projects Button */}
-              <Button variant="outline" onClick={() => navigate("/projektai")} size="icon" className="h-9 w-9 md:h-11 md:w-11" aria-label="Projects">
+              <Button variant="outline" onClick={() => navigate("/projektai")} size="icon" className="h-9 w-9 md:h-11 md:w-11" aria-label="Projektai">
                 <FolderKanban className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
 
               {/* Logout Button */}
-              <Button variant="outline" onClick={signOut} size="icon" className="h-9 w-9 md:h-11 md:w-11" aria-label="Logout">
+              <Button variant="outline" onClick={signOut} size="icon" className="h-9 w-9 md:h-11 md:w-11" aria-label="Atsijungti">
                 <LogOut className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
             </div>
@@ -115,21 +116,21 @@ const Calendar = () => {
         <div className="flex items-center justify-between">
           <div className="flex-1" />
           <div className="flex items-center justify-center gap-2">
-            <Button variant="ghost" size="icon" onClick={handlePreviousMonth} aria-label="Previous month" className="h-8 w-8 md:h-10 md:w-10">
+            <Button variant="ghost" size="icon" onClick={handlePreviousMonth} aria-label="Ankstesnis mėnuo" className="h-8 w-8 md:h-10 md:w-10">
               <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
             <span className="text-base md:text-lg font-medium min-w-[140px] text-center">
-              {format(currentDate, "MMMM yyyy")}
+              {format(currentDate, "MMMM yyyy", { locale: lt })}
             </span>
-            <Button variant="ghost" size="icon" onClick={handleNextMonth} aria-label="Next month" className="h-8 w-8 md:h-10 md:w-10">
+            <Button variant="ghost" size="icon" onClick={handleNextMonth} aria-label="Kitas mėnuo" className="h-8 w-8 md:h-10 md:w-10">
               <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>
           <div className="flex-1 flex justify-end gap-2">
-            <Button variant="outline" size="icon" onClick={() => setCurrentDate(new Date())} aria-label="Go to today" className="h-8 w-8 md:h-10 md:w-10">
+            <Button variant="outline" size="icon" onClick={() => setCurrentDate(new Date())} aria-label="Eiti į šiandien" className="h-8 w-8 md:h-10 md:w-10">
               <CalendarDays className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
-            <Button size="icon" onClick={() => handleAddEvent()} aria-label="Add event" className="h-8 w-8 md:h-10 md:w-10">
+            <Button size="icon" onClick={() => handleAddEvent()} aria-label="Pridėti įvykį" className="h-8 w-8 md:h-10 md:w-10">
               <Plus className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>
