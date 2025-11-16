@@ -1,7 +1,6 @@
 import { format, isToday } from "date-fns";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { EventPill } from "./EventPill";
 import { cn } from "@/lib/utils";
 import type { Event, Profile } from "@/types/calendar";
 
@@ -13,7 +12,6 @@ interface DayCellProps {
   searchQuery: string;
   showHighUrgencyOnly: boolean;
   onDayClick: (date: Date) => void;
-  onEventClick: (event: Event) => void;
   isLastInRow: boolean;
   isLastRow: boolean;
 }
@@ -26,7 +24,6 @@ export const DayCell = ({
   searchQuery,
   showHighUrgencyOnly,
   onDayClick,
-  onEventClick,
   isLastInRow,
   isLastRow,
 }: DayCellProps) => {
@@ -55,23 +52,33 @@ export const DayCell = ({
     return true;
   });
 
-  const visibleEvents = filteredEvents.slice(0, 3);
-  const remainingCount = filteredEvents.length - 3;
+  const visibleEvents = filteredEvents.slice(0, 15); // Show up to 15 events (3 columns × 5 rows)
+
+  const getUrgencyColor = (urgency: string) => {
+    switch (urgency) {
+      case 'high':
+        return 'bg-[hsl(var(--urgency-high))]';
+      case 'medium':
+        return 'bg-[hsl(var(--urgency-medium))]';
+      case 'low':
+        return 'bg-[hsl(var(--urgency-low))]';
+      default:
+        return 'bg-muted';
+    }
+  };
 
   return (
-    <div
+    <button
+      onClick={() => onDayClick(date)}
       className={cn(
-        "min-h-[120px] border-border p-2 transition-colors hover:bg-calendar-hover",
+        "min-h-[120px] border-border p-2 transition-colors hover:bg-calendar-hover w-full text-left group",
         !isLastInRow && "border-r",
         !isLastRow && "border-b",
         !isCurrentMonth && "bg-muted/20",
         isToday(date) && "bg-calendar-today/5"
       )}
     >
-      <button
-        onClick={() => onDayClick(date)}
-        className="mb-2 flex h-7 w-7 items-center justify-center rounded text-sm transition-colors hover:bg-accent"
-      >
+      <div className="mb-2 flex h-7 w-7 items-center justify-center rounded text-sm">
         <span
           className={cn(
             "font-medium",
@@ -81,34 +88,47 @@ export const DayCell = ({
         >
           {format(date, "d")}
         </span>
-      </button>
-
-      <div className="space-y-1">
-        {isLoading ? (
-          <div className="space-y-1">
-            <div className="h-6 rounded bg-muted/50 animate-pulse" />
-            <div className="h-6 rounded bg-muted/50 animate-pulse" />
-          </div>
-        ) : (
-          <>
-            {visibleEvents.map((event) => (
-              <EventPill
-                key={event.id}
-                event={event}
-                onClick={() => onEventClick(event)}
-              />
-            ))}
-            {remainingCount > 0 && (
-              <button
-                onClick={() => onDayClick(date)}
-                className="w-full rounded px-2 py-1 text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              >
-                +{remainingCount} more
-              </button>
-            )}
-          </>
-        )}
       </div>
-    </div>
+
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div className="space-y-1">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-1 rounded-full bg-muted/50 animate-pulse" />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+          {[0, 1, 2].map((colIndex) => (
+            <div key={colIndex} className="space-y-1">
+              {visibleEvents
+                .slice(colIndex * 5, (colIndex + 1) * 5)
+                .map((event, idx) => (
+                  <div
+                    key={event.id}
+                    className={cn(
+                      "h-1 rounded-full transition-all",
+                      getUrgencyColor(event.urgency),
+                      "group-hover:h-1.5"
+                    )}
+                    title={event.title}
+                  />
+                ))}
+              {/* Fill empty slots to maintain layout */}
+              {[...Array(Math.max(0, 5 - visibleEvents.slice(colIndex * 5, (colIndex + 1) * 5).length))].map((_, idx) => (
+                <div key={`empty-${idx}`} className="h-1" />
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      
+      {filteredEvents.length > 15 && (
+        <div className="mt-2 text-xs text-muted-foreground text-center">
+          +{filteredEvents.length - 15} more
+        </div>
+      )}
+    </button>
   );
 };
