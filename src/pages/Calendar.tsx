@@ -141,31 +141,29 @@ const Calendar = () => {
       </div>
 
       {/* Month Navigation */}
-      <div className="border-b border-border bg-card">
-        <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-3">
-          <div className="flex items-center justify-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handlePreviousMonth}
-              aria-label="Previous month"
-              className="h-8 w-8 md:h-10 md:w-10"
-            >
-              <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
-            </Button>
-            <span className="text-base md:text-lg font-medium min-w-[140px] text-center">
-              {format(currentDate, "MMMM yyyy")}
-            </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleNextMonth}
-              aria-label="Next month"
-              className="h-8 w-8 md:h-10 md:w-10"
-            >
-              <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
-            </Button>
-          </div>
+      <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-6">
+        <div className="flex items-center justify-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handlePreviousMonth}
+            aria-label="Previous month"
+            className="h-8 w-8 md:h-10 md:w-10"
+          >
+            <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+          </Button>
+          <span className="text-base md:text-lg font-medium min-w-[140px] text-center">
+            {format(currentDate, "MMMM yyyy")}
+          </span>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleNextMonth}
+            aria-label="Next month"
+            className="h-8 w-8 md:h-10 md:w-10"
+          >
+            <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+          </Button>
         </div>
       </div>
 
