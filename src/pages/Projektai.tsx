@@ -110,19 +110,21 @@ const Projektai = () => {
             <div className="flex items-center gap-1 md:gap-2">
               <Button
                 variant="outline"
-                size={isMobile ? "icon" : "sm"}
+                size="icon"
                 onClick={() => navigate("/calendar")}
+                className="h-9 w-9 md:h-11 md:w-11"
+                aria-label="Calendar"
               >
-                <Calendar className="h-4 w-4" />
-                {!isMobile && <span className="ml-2">Kalendorius</span>}
+                <Calendar className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
               <Button 
                 variant="outline" 
-                size={isMobile ? "icon" : "sm"} 
+                size="icon"
                 onClick={signOut}
+                className="h-9 w-9 md:h-11 md:w-11"
+                aria-label="Logout"
               >
-                <LogOut className="h-4 w-4" />
-                {!isMobile && <span className="ml-2">Atsijungti</span>}
+                <LogOut className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
             </div>
           </div>
@@ -138,20 +140,20 @@ const Projektai = () => {
             <div className="flex gap-2 w-full sm:w-auto">
               <Button 
                 onClick={handleAddProject}
-                size={isMobile ? "sm" : "default"}
-                className="flex-1 sm:flex-initial"
+                size="icon"
+                className="h-10 w-10"
+                aria-label="Add Project"
               >
-                <Plus className="h-4 w-4" />
-                {!isMobile && <span className="ml-2">Naujas Projektas</span>}
+                <Plus className="h-5 w-5" />
               </Button>
               <Button
                 variant="outline"
-                size={isMobile ? "sm" : "default"}
+                size="icon"
                 onClick={() => setShowArchived(!showArchived)}
-                className="flex-1 sm:flex-initial"
+                className="h-10 w-10"
+                aria-label={showArchived ? "Show Active" : "Show Archive"}
               >
-                <Archive className="h-4 w-4" />
-                {!isMobile && <span className="ml-2">{showArchived ? "Aktyvūs" : "Archyvas"}</span>}
+                <Archive className="h-5 w-5" />
               </Button>
             </div>
           </div>
