@@ -69,7 +69,7 @@ export const ProjectBoard = ({
                   })}</div>
                     {project.project_price !== null && <div className="flex items-center gap-1">
                         
-                        <span>€{project.project_price.toFixed(2)}</span>
+                        <span>{Math.round(project.project_price)}€</span>
                       </div>}
                   </div>
                 </div>
@@ -127,13 +127,13 @@ export const ProjectBoard = ({
                     {/* Financial Info */}
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.project_price !== null && <Badge variant="outline" className="bg-blue-500/10 text-blue-500 border-blue-500/20">
-                          Kaina: €{project.project_price.toFixed(2)}
+                          Kaina: {Math.round(project.project_price)}€
                         </Badge>}
                       {project.expenses_price !== null && project.expenses_price > 0 && <Badge variant="outline" className="bg-orange-500/10 text-orange-500 border-orange-500/20">
-                          Išlaidos: €{project.expenses_price.toFixed(2)}
+                          Išlaidos: {Math.round(project.expenses_price)}€
                         </Badge>}
                       {profit !== null && <Badge variant="outline" className={profit >= 0 ? "bg-green-500/10 text-green-500 border-green-500/20" : "bg-red-500/10 text-red-500 border-red-500/20"}>
-                          Pelnas: €{profit.toFixed(2)}
+                          Pelnas: {Math.round(profit)}€
                         </Badge>}
                     </div>
 
