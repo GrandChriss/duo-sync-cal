@@ -165,20 +165,20 @@ export const DayCell = ({
           {/* Show "more" count - responsive based on device */}
           {/* Mobile: show if more than 5 events */}
           {filteredEvents.length > 5 && (
-            <div className="md:hidden mt-2 text-xs text-muted-foreground text-center">
-              +{filteredEvents.length - 5} more
+            <div className="md:hidden mt-1 text-[10px] text-muted-foreground text-center leading-tight">
+              +{filteredEvents.length - 5}
             </div>
           )}
           {/* Tablet: show if more than 10 events */}
           {filteredEvents.length > 10 && (
-            <div className="hidden md:block lg:hidden mt-2 text-xs text-muted-foreground text-center">
-              +{filteredEvents.length - 10} more
+            <div className="hidden md:block lg:hidden mt-1 text-[10px] text-muted-foreground text-center leading-tight">
+              +{filteredEvents.length - 10}
             </div>
           )}
           {/* Desktop: show if more than 15 events */}
           {filteredEvents.length > 15 && (
-            <div className="hidden lg:block mt-2 text-xs text-muted-foreground text-center">
-              +{filteredEvents.length - 15} more
+            <div className="hidden lg:block mt-1 text-[10px] text-muted-foreground text-center leading-tight">
+              +{filteredEvents.length - 15}
             </div>
           )}
         </>
