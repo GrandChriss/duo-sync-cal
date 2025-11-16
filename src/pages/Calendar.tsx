@@ -141,7 +141,7 @@ const Calendar = () => {
       </div>
 
       {/* Month Navigation */}
-      <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-6">
+      <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-3">
         <div className="flex items-center justify-center gap-2">
           <Button
             variant="ghost"
