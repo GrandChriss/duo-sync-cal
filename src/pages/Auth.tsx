@@ -87,9 +87,7 @@ const Auth = () => {
               {loading ? "Kraunama..." : isLogin ? "Prisijungti" : "Registruotis"}
             </Button>
 
-            <Button type="button" variant="ghost" className="w-full" onClick={() => setIsLogin(!isLogin)}>
-              {isLogin ? "Neturite paskyros? Registruotis" : "Jau turite paskyrą? Prisijungti"}
-            </Button>
+            
           </form>
         </CardContent>
       </Card>
