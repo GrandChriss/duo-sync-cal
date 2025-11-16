@@ -71,19 +71,19 @@ export const DayCell = ({
     <button
       onClick={() => onDayClick(date)}
       className={cn(
-        "min-h-[100px] md:min-h-[110px] lg:min-h-[120px] border-border p-2 transition-colors hover:bg-calendar-hover w-full text-left group",
+        "min-h-[100px] md:min-h-[110px] lg:min-h-[120px] border-border p-1.5 md:p-2 transition-colors hover:bg-calendar-hover w-full text-left group flex flex-col",
         !isLastInRow && "border-r",
         !isLastRow && "border-b",
         !isCurrentMonth && "bg-muted/20",
         isToday(date) && "bg-calendar-today/5"
       )}
     >
-      <div className="mb-2 flex h-7 w-7 items-center justify-center rounded text-sm">
+      <div className="mb-1.5 md:mb-2 flex justify-center">
         <span
           className={cn(
-            "font-medium",
+            "font-medium text-sm flex h-6 w-6 items-center justify-center rounded-full",
             !isCurrentMonth && "text-calendar-other-month",
-            isToday(date) && "flex h-7 w-7 items-center justify-center rounded-full bg-calendar-today text-primary-foreground"
+            isToday(date) && "bg-calendar-today text-primary-foreground"
           )}
         >
           {format(date, "d")}
