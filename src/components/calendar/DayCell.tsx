@@ -109,8 +109,7 @@ export const DayCell = ({
                     key={event.id}
                     className={cn(
                       "h-1 rounded-full transition-all w-[90%]",
-                      getUrgencyColor(event.urgency),
-                      "group-hover:h-1.5"
+                      getUrgencyColor(event.urgency)
                     )}
                     title={event.title}
                   />
