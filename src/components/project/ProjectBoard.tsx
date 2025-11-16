@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { lt } from "date-fns/locale";
-import { Pencil, Trash2, MapPin, ChevronDown, ChevronUp, Calendar, Euro } from "lucide-react";
+import { Pencil, Trash2, MapPin, ChevronDown, ChevronUp, Calendar, Banknote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -69,7 +69,7 @@ export const ProjectBoard = ({
                       <span>{format(new Date(project.deadline), "PPP", { locale: lt })}</span>
                     </div>
                     {project.project_price !== null && <div className="flex items-center gap-1">
-                        <Euro className="h-3 w-3" />
+                        <Banknote className="h-3 w-3" />
                         <span>{Math.round(project.project_price)}€</span>
                       </div>}
                   </div>
