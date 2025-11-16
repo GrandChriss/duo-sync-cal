@@ -64,7 +64,7 @@ export const ProjectBoard = ({
                         <MapPin className="h-3 w-3" />
                         <span className="truncate">{project.customer_address}</span>
                       </div>}
-                    <div>Terminas: {format(new Date(project.deadline), "PPP", {
+                    <div>Iki: {format(new Date(project.deadline), "PPP", {
                     locale: lt
                   })}</div>
                     {project.project_price !== null && <div className="flex items-center gap-1">
