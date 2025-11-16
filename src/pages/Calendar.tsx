@@ -168,7 +168,7 @@ const Calendar = () => {
       </div>
 
       {/* Calendar Grid */}
-      <main className="mx-auto max-w-[1600px] p-3 md:p-6">
+      <main className="mx-auto max-w-[1600px] px-3 md:px-6 pt-1 pb-3 md:pb-6">
         <CalendarGrid
           currentDate={currentDate}
           profiles={profiles}
