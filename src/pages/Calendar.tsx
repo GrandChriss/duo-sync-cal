@@ -8,7 +8,7 @@ import { CalendarGrid } from "@/components/calendar/CalendarGrid";
 import { FilterBar } from "@/components/calendar/FilterBar";
 import { EventModal } from "@/components/calendar/EventModal";
 import { DayDrawer } from "@/components/calendar/DayDrawer";
-import { UrgencyLegend } from "@/components/calendar/UrgencyLegend";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -18,7 +18,6 @@ const Calendar = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedAssignee, setSelectedAssignee] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [showHighUrgencyOnly, setShowHighUrgencyOnly] = useState(false);
   const [isEventModalOpen, setIsEventModalOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -91,61 +90,37 @@ const Calendar = () => {
               )}
             </div>
             
-            <div className="flex items-center gap-1 md:gap-4">
-              {/* Month Navigation */}
-              <div className="flex items-center gap-1 md:gap-2">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={handlePreviousMonth}
-                  aria-label="Previous month"
-                  className="h-8 w-8 md:h-10 md:w-10"
-                >
-                  <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
-                </Button>
-                <span className="min-w-[100px] md:min-w-[160px] text-center text-xs md:text-sm font-medium">
-                  {format(currentDate, isMobile ? "MMM yy" : "MMMM yyyy")}
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={handleNextMonth}
-                  aria-label="Next month"
-                  className="h-8 w-8 md:h-10 md:w-10"
-                >
-                  <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
-                </Button>
-              </div>
-
-              {!isMobile && <UrgencyLegend />}
-
-              <Button 
+            <div className="flex items-center gap-1 md:gap-2">
+              {/* Add Event Button */}
+              <Button
                 onClick={() => handleAddEvent()}
-                size={isMobile ? "icon" : "default"}
-                className={isMobile ? "h-8 w-8" : ""}
+                size="icon"
+                className="h-8 w-8 md:h-10 md:w-10"
+                aria-label="Add event"
               >
-                <Plus className="h-4 w-4" />
-                {!isMobile && <span className="ml-2">Add Event</span>}
+                <Plus className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
 
+              {/* Projects Button */}
               <Button
                 variant="outline"
-                size={isMobile ? "icon" : "sm"}
                 onClick={() => navigate("/projektai")}
-                className={isMobile ? "h-8 w-8" : ""}
+                size="icon"
+                className="h-8 w-8 md:h-10 md:w-10"
+                aria-label="Projects"
               >
-                <FolderKanban className="h-4 w-4" />
-                {!isMobile && <span className="ml-2">Projektai</span>}
+                <FolderKanban className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
 
+              {/* Logout Button */}
               <Button
                 variant="outline"
-                size={isMobile ? "icon" : "sm"}
                 onClick={signOut}
-                className={isMobile ? "h-8 w-8" : ""}
+                size="icon"
+                className="h-8 w-8 md:h-10 md:w-10"
+                aria-label="Logout"
               >
-                <LogOut className="h-4 w-4" />
-                {!isMobile && <span className="ml-2">Atsijungti</span>}
+                <LogOut className="h-4 w-4 md:h-5 md:w-5" />
               </Button>
             </div>
           </div>
@@ -161,9 +136,36 @@ const Calendar = () => {
             onAssigneeChange={setSelectedAssignee}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
-            showHighUrgencyOnly={showHighUrgencyOnly}
-            onHighUrgencyToggle={setShowHighUrgencyOnly}
           />
+        </div>
+      </div>
+
+      {/* Month Navigation */}
+      <div className="border-b border-border bg-card">
+        <div className="mx-auto max-w-[1600px] px-4 md:px-6 py-3">
+          <div className="flex items-center justify-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handlePreviousMonth}
+              aria-label="Previous month"
+              className="h-8 w-8 md:h-10 md:w-10"
+            >
+              <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+            </Button>
+            <span className="text-base md:text-lg font-medium min-w-[140px] text-center">
+              {format(currentDate, "MMMM yyyy")}
+            </span>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleNextMonth}
+              aria-label="Next month"
+              className="h-8 w-8 md:h-10 md:w-10"
+            >
+              <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -174,7 +176,7 @@ const Calendar = () => {
           profiles={profiles}
           selectedAssignee={selectedAssignee}
           searchQuery={searchQuery}
-          showHighUrgencyOnly={showHighUrgencyOnly}
+          showHighUrgencyOnly={false}
           onDayClick={handleDayClick}
           onEventClick={handleEditEvent}
         />
@@ -199,7 +201,7 @@ const Calendar = () => {
         onEditEvent={handleEditEvent}
         selectedAssignee={selectedAssignee}
         searchQuery={searchQuery}
-        showHighUrgencyOnly={showHighUrgencyOnly}
+        showHighUrgencyOnly={false}
       />
     </div>
   );
