@@ -112,14 +112,24 @@ export const ProjectBoard = ({
                                 <User className="h-4 w-4 text-muted-foreground mt-0.5" />
                                 <span>{project.customer_name}</span>
                               </div>}
-                            {project.customer_phone && <div className="flex items-start gap-2">
+                            {project.customer_phone && <a 
+                                href={`tel:${project.customer_phone}`}
+                                className="flex items-start gap-2 hover:text-primary transition-colors cursor-pointer"
+                                onClick={(e) => e.stopPropagation()}
+                              >
                                 <Phone className="h-4 w-4 text-muted-foreground mt-0.5" />
-                                <span>{project.customer_phone}</span>
-                              </div>}
-                            {project.customer_address && <div className="flex items-start gap-2">
+                                <span className="hover:underline">{project.customer_phone}</span>
+                              </a>}
+                            {project.customer_address && <a
+                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(project.customer_address)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-start gap-2 hover:text-primary transition-colors cursor-pointer"
+                                onClick={(e) => e.stopPropagation()}
+                              >
                                 <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
-                                <span>{project.customer_address}</span>
-                              </div>}
+                                <span className="hover:underline">{project.customer_address}</span>
+                              </a>}
                           </div>
                           {project.customer_additional_info && <div className="flex items-start gap-2">
                               <Info className="h-4 w-4 text-muted-foreground mt-0.5" />
