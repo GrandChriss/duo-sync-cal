@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { PROJECT_STAGES } from "@/types/project";
 import type { Project, ProjectUrgency } from "@/types/project";
 import type { Profile } from "@/types/calendar";
+import { calculateUrgency } from "@/lib/projectUrgency";
 
 interface ProjectModalProps {
   open: boolean;
@@ -125,6 +126,9 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
       return;
     }
 
+    const deadlineStr = format(deadline, "yyyy-MM-dd");
+    const calculatedUrgency = calculateUrgency(completedStages, deadlineStr);
+
     mutation.mutate({
       name: name.trim(),
       customer_name: customerName.trim(),
@@ -132,8 +136,8 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
       customer_phone: customerPhone.trim(),
       customer_additional_info: customerAdditionalInfo.trim(),
       completed_stages: completedStages,
-      deadline: format(deadline, "yyyy-MM-dd"),
-      urgency,
+      deadline: deadlineStr,
+      urgency: calculatedUrgency,
       project_price: projectPrice ? parseFloat(projectPrice) : null,
       expenses_price: expensesPrice ? parseFloat(expensesPrice) : null,
     });
@@ -274,17 +278,14 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="urgency">Skubumas *</Label>
-              <Select value={urgency} onValueChange={(v) => setUrgency(v as ProjectUrgency)}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Mažas">Mažas</SelectItem>
-                  <SelectItem value="Vidutinis">Vidutinis</SelectItem>
-                  <SelectItem value="Aukštas">Aukštas</SelectItem>
-                </SelectContent>
-              </Select>
+              <Label>Skubumas (automatiškai)</Label>
+              <div className="flex items-center h-10 px-3 py-2 bg-muted rounded-md border border-input">
+                <span className="text-sm font-medium">
+                  {deadline && completedStages
+                    ? calculateUrgency(completedStages, format(deadline, "yyyy-MM-dd"))
+                    : urgency}
+                </span>
+              </div>
             </div>
           </div>
 
