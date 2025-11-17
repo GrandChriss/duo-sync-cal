@@ -20,6 +20,7 @@ import { PROJECT_STAGES } from "@/types/project";
 import type { Project, ProjectUrgency } from "@/types/project";
 import type { Profile } from "@/types/calendar";
 import { calculateUrgency } from "@/lib/projectUrgency";
+import { FileUpload, FileList } from "@/components/project/FileUpload";
 
 interface ProjectModalProps {
   open: boolean;
@@ -230,20 +231,39 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
 
           <div className="space-y-3">
             <Label>Įvykdymo Etapai</Label>
-            <div className="space-y-2">
+            <div className="space-y-3">
               {PROJECT_STAGES.map((stage, index) => (
-                <div key={stage} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={`stage-${index}`}
-                    checked={completedStages.includes(stage)}
-                    onCheckedChange={() => toggleStage(stage)}
-                  />
-                  <label
-                    htmlFor={`stage-${index}`}
-                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                  >
-                    {index + 1}. {stage}
-                  </label>
+                <div key={stage} className="border rounded-lg p-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`stage-${index}`}
+                        checked={completedStages.includes(stage)}
+                        onCheckedChange={() => toggleStage(stage)}
+                      />
+                      <label
+                        htmlFor={`stage-${index}`}
+                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                      >
+                        {index + 1}. {stage}
+                      </label>
+                    </div>
+                    {project && (
+                      <FileUpload 
+                        projectId={project.id} 
+                        stage={stage}
+                        onUploadComplete={() => queryClient.invalidateQueries({ queryKey: ["project-files"] })}
+                        maxFiles={3}
+                      />
+                    )}
+                  </div>
+                  {project && (
+                    <FileList 
+                      projectId={project.id} 
+                      stage={stage}
+                      onFileDeleted={() => queryClient.invalidateQueries({ queryKey: ["project-files"] })}
+                    />
+                  )}
                 </div>
               ))}
             </div>

@@ -9,6 +9,8 @@ import { Card } from "@/components/ui/card";
 import { PROJECT_STAGES } from "@/types/project";
 import type { Project } from "@/types/project";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { FileUpload, FileList } from "@/components/project/FileUpload";
+import { useQueryClient } from "@tanstack/react-query";
 interface ProjectBoardProps {
   projects: Project[];
   onEdit: (project: Project) => void;
@@ -21,6 +23,7 @@ export const ProjectBoard = ({
 }: ProjectBoardProps) => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const isMobile = useIsMobile();
+  const queryClient = useQueryClient();
   const getUrgencyColor = (urgency: string) => {
     switch (urgency) {
       case "Aukštas":
@@ -154,12 +157,28 @@ export const ProjectBoard = ({
                     {/* Stages */}
                     <div className="mb-4">
                       <h4 className="text-sm font-semibold mb-2">Etapai</h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                      <div className="grid grid-cols-1 gap-3">
                         {PROJECT_STAGES.map((stage, index) => {
                     const isCompleted = project.completed_stages.includes(stage);
-                    return <div key={stage} className={`text-sm p-2 rounded border ${isCompleted ? "bg-primary/10 border-primary/20 text-primary font-medium" : "bg-muted/50 border-border text-muted-foreground"}`}>
-                              <span className="mr-2">{index + 1}.</span>
-                              {stage}
+                    return <div key={stage} className={`p-3 rounded-lg border ${isCompleted ? "bg-primary/10 border-primary/20" : "bg-muted/50 border-border"}`}>
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center gap-2">
+                                  <span className={`text-sm ${isCompleted ? "text-primary font-medium" : "text-muted-foreground"}`}>
+                                    {index + 1}. {stage}
+                                  </span>
+                                </div>
+                                <FileUpload 
+                                  projectId={project.id} 
+                                  stage={stage}
+                                  onUploadComplete={() => queryClient.invalidateQueries({ queryKey: ["project-files"] })}
+                                  maxFiles={3}
+                                />
+                              </div>
+                              <FileList 
+                                projectId={project.id} 
+                                stage={stage}
+                                onFileDeleted={() => queryClient.invalidateQueries({ queryKey: ["project-files"] })}
+                              />
                             </div>;
                   })}
                       </div>
