@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Upload, Loader2, X } from "lucide-react";
+import { Upload, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import imageCompression from 'browser-image-compression';
 
@@ -236,7 +236,7 @@ export const FileList = ({ projectId, stage, onFileDeleted }: FileListProps) => 
             onClick={() => handleDelete(file)}
             className="h-6 w-6 p-0"
           >
-            <X className="h-3 w-3" />
+            <Trash2 className="h-3 w-3" />
           </Button>
         </div>
       ))}
