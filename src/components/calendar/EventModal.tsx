@@ -34,6 +34,8 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
   const [date, setDate] = useState("");
   const [assigneeId, setAssigneeId] = useState<string>("");
   const [urgency, setUrgency] = useState<Urgency>("medium");
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { profile } = useAuth();
 
@@ -47,12 +49,16 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
         setDate(event.date);
         setAssigneeId(event.user_id);
         setUrgency(event.urgency);
+        setStartTime(event.start_time || "");
+        setEndTime(event.end_time || "");
       } else {
         setTitle("");
         setDescription("");
         setDate(prefilledDate ? format(prefilledDate, "yyyy-MM-dd") : format(new Date(), "yyyy-MM-dd"));
         setAssigneeId(profile?.id || profiles[0]?.id || "");
         setUrgency("medium");
+        setStartTime("");
+        setEndTime("");
       }
       setErrors({});
     }
@@ -64,6 +70,15 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
     if (title.length > 120) newErrors.title = "Pavadinimas turi būti trumpesnis nei 120 simbolių";
     if (!date) newErrors.date = "Data privaloma";
     if (description.length > 2000) newErrors.description = "Aprašymas turi būti trumpesnis nei 2000 simbolių";
+    if (startTime && !/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/.test(startTime)) {
+      newErrors.startTime = "Neteisingas laiko formatas (HH:MM)";
+    }
+    if (endTime && !/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/.test(endTime)) {
+      newErrors.endTime = "Neteisingas laiko formatas (HH:MM)";
+    }
+    if (startTime && endTime && startTime >= endTime) {
+      newErrors.endTime = "Pabaigos laikas turi būti vėlesnis nei pradžios";
+    }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -80,6 +95,8 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
         assignee: assigneeProfile?.full_name || "",
         user_id: assigneeId,
         urgency,
+        start_time: startTime.trim() || null,
+        end_time: endTime.trim() || null,
       };
 
       if (event) {
@@ -179,6 +196,38 @@ export const EventModal = ({ profiles, isOpen, onClose, event, prefilledDate }: 
             {errors.date && (
               <p className="text-xs text-destructive">{errors.date}</p>
             )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="startTime">Pradžios laikas</Label>
+              <Input
+                id="startTime"
+                type="time"
+                value={startTime}
+                onChange={(e) => setStartTime(e.target.value)}
+                placeholder="08:00"
+                className={errors.startTime ? "border-destructive" : ""}
+              />
+              {errors.startTime && (
+                <p className="text-xs text-destructive">{errors.startTime}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="endTime">Pabaigos laikas</Label>
+              <Input
+                id="endTime"
+                type="time"
+                value={endTime}
+                onChange={(e) => setEndTime(e.target.value)}
+                placeholder="10:00"
+                className={errors.endTime ? "border-destructive" : ""}
+              />
+              {errors.endTime && (
+                <p className="text-xs text-destructive">{errors.endTime}</p>
+              )}
+            </div>
           </div>
 
           <div className="space-y-2">

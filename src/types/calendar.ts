@@ -15,4 +15,6 @@ export interface Event {
   urgency: Urgency;
   user_id: string; // Profile ID
   created_at: string;
+  start_time: string | null;
+  end_time: string | null;
 }

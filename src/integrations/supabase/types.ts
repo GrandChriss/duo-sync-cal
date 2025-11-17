@@ -20,7 +20,9 @@ export type Database = {
           created_at: string | null
           date: string
           description: string | null
+          end_time: string | null
           id: string
+          start_time: string | null
           title: string
           urgency: string
           user_id: string | null
@@ -30,7 +32,9 @@ export type Database = {
           created_at?: string | null
           date: string
           description?: string | null
+          end_time?: string | null
           id?: string
+          start_time?: string | null
           title: string
           urgency: string
           user_id?: string | null
@@ -40,7 +44,9 @@ export type Database = {
           created_at?: string | null
           date?: string
           description?: string | null
+          end_time?: string | null
           id?: string
+          start_time?: string | null
           title?: string
           urgency?: string
           user_id?: string | null
