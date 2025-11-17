@@ -163,7 +163,7 @@ export const ProjectBoard = ({
                     return <div key={stage} className={`p-3 rounded-lg border ${isCompleted ? "bg-primary/10 border-primary/20" : "bg-muted/50 border-border"}`}>
                               <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center gap-2">
-                                  <span className={`text-[17px] ${isCompleted ? "text-primary font-medium" : "text-muted-foreground"}`}>
+                                  <span className={`text-[16px] ${isCompleted ? "text-primary font-medium" : "text-muted-foreground"}`}>
                                     {index + 1}. {stage}
                                   </span>
                                 </div>
