@@ -220,7 +220,7 @@ export const FileList = ({ projectId, stage, onFileDeleted }: FileListProps) => 
   return (
     <div className="mt-2 space-y-1">
       {files.map((file) => (
-        <div key={file.id} className="flex items-center gap-2 text-sm">
+        <div key={file.id} className="flex items-center gap-2 text-[13px]">
           <a
             href={getFileUrl(file.file_path)}
             target="_blank"
