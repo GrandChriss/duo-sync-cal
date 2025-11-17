@@ -55,9 +55,11 @@ export const ProjectBoard = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-base font-semibold truncate">{project.name}</h3>
-                    <Badge variant="outline" className={getUrgencyColor(project.urgency)}>
-                      {project.urgency}
-                    </Badge>
+                    {!project.archived && (
+                      <Badge variant="outline" className={getUrgencyColor(project.urgency)}>
+                        {project.urgency}
+                      </Badge>
+                    )}
                   </div>
                   <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground flex-wrap">
                     {project.customer_address && <div className="flex items-center gap-1">
