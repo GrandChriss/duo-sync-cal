@@ -317,7 +317,7 @@ export const ProjectModal = ({ open, onClose, project }: ProjectModalProps) => {
 
           <div className="flex justify-between gap-2 pt-4">
             <div>
-              {project && (
+              {project && !project.archived && (
                 <Button
                   type="button"
                   variant="outline"
