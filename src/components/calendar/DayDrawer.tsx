@@ -50,13 +50,27 @@ export const DayDrawer = ({
     enabled: !!date && isOpen,
   });
 
-  // Apply filters
-  const filteredEvents = events.filter((event) => {
-    if (selectedAssignee !== "All" && event.user_id !== selectedAssignee) return false;
-    if (searchQuery && !event.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
-    if (showHighUrgencyOnly && event.urgency !== "high") return false;
-    return true;
-  });
+  // Apply filters and sort by time
+  const filteredEvents = events
+    .filter((event) => {
+      if (selectedAssignee !== "All" && event.user_id !== selectedAssignee) return false;
+      if (searchQuery && !event.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+      if (showHighUrgencyOnly && event.urgency !== "high") return false;
+      return true;
+    })
+    .sort((a, b) => {
+      // Events with time come first
+      if (a.start_time && !b.start_time) return -1;
+      if (!a.start_time && b.start_time) return 1;
+      
+      // Both have time - sort by start_time
+      if (a.start_time && b.start_time) {
+        return a.start_time.localeCompare(b.start_time);
+      }
+      
+      // Neither has time - maintain original order (by urgency and created_at)
+      return 0;
+    });
 
   if (!date) return null;
 

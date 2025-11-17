@@ -14,6 +14,16 @@ const urgencyColors = {
 };
 
 export const EventPill = ({ event, onClick }: EventPillProps) => {
+  const formatTimeDisplay = () => {
+    if (!event.start_time && !event.end_time) return null;
+    if (event.start_time && event.end_time) {
+      return `${event.start_time} - ${event.end_time}`;
+    }
+    return event.start_time;
+  };
+
+  const timeDisplay = formatTimeDisplay();
+
   return (
     <TooltipProvider>
       <Tooltip>
@@ -29,6 +39,11 @@ export const EventPill = ({ event, onClick }: EventPillProps) => {
             )}
           >
             <div className="flex items-center gap-2">
+              {timeDisplay && (
+                <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                  {timeDisplay}
+                </span>
+              )}
               <span className="truncate font-medium">{event.title}</span>
               <span className="ml-auto shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
                 {event.assignee}
@@ -39,6 +54,9 @@ export const EventPill = ({ event, onClick }: EventPillProps) => {
         <TooltipContent side="top" className="max-w-xs">
           <div className="space-y-1">
             <p className="font-semibold">{event.title}</p>
+            {timeDisplay && (
+              <p className="text-xs font-mono text-muted-foreground">{timeDisplay}</p>
+            )}
             {event.description && (
               <p className="text-xs text-muted-foreground">{event.description}</p>
             )}
