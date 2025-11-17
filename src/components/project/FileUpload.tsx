@@ -143,7 +143,7 @@ export const FileUpload = ({ projectId, stage, onUploadComplete, maxFiles = 3 }:
             ) : (
               <>
                 <Upload className="h-4 w-4" />
-                Įkelti ({uploadCount}/{maxFiles})
+                ({uploadCount}/{maxFiles})
               </>
             )}
           </span>
