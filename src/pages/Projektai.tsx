@@ -15,7 +15,7 @@ const Projektai = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filterUrgency, setFilterUrgency] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<string>("created_at");
+  const [sortBy, setSortBy] = useState<string>("urgency");
   const [showArchived, setShowArchived] = useState(false);
   const { signOut, profile } = useAuth();
   const navigate = useNavigate();
