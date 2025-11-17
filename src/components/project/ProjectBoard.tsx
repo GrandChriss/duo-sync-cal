@@ -106,20 +106,22 @@ export const ProjectBoard = ({
 
                     {/* Customer Info */}
                     {(project.customer_name || project.customer_address || project.customer_phone || project.customer_additional_info) && <div className="mb-4 p-3 bg-background rounded-lg">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-                          {project.customer_name && <div className="flex items-start gap-2">
-                              <User className="h-4 w-4 text-muted-foreground mt-0.5" />
-                              <span>{project.customer_name}</span>
-                            </div>}
-                          {project.customer_address && <div className="flex items-start gap-2">
-                              <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
-                              <span>{project.customer_address}</span>
-                            </div>}
-                          {project.customer_phone && <div className="flex items-start gap-2">
-                              <Phone className="h-4 w-4 text-muted-foreground mt-0.5" />
-                              <span>{project.customer_phone}</span>
-                            </div>}
-                          {project.customer_additional_info && <div className="flex items-start gap-2 col-span-full">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                          <div className="space-y-2">
+                            {project.customer_name && <div className="flex items-start gap-2">
+                                <User className="h-4 w-4 text-muted-foreground mt-0.5" />
+                                <span>{project.customer_name}</span>
+                              </div>}
+                            {project.customer_phone && <div className="flex items-start gap-2">
+                                <Phone className="h-4 w-4 text-muted-foreground mt-0.5" />
+                                <span>{project.customer_phone}</span>
+                              </div>}
+                            {project.customer_address && <div className="flex items-start gap-2">
+                                <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
+                                <span>{project.customer_address}</span>
+                              </div>}
+                          </div>
+                          {project.customer_additional_info && <div className="flex items-start gap-2">
                               <Info className="h-4 w-4 text-muted-foreground mt-0.5" />
                               <span>{project.customer_additional_info}</span>
                             </div>}
