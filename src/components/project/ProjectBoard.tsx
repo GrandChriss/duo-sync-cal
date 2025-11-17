@@ -159,19 +159,17 @@ export const ProjectBoard = ({
 
                 {/* Action Buttons */}
                 <div className="flex gap-2 justify-end">
-                  <Button variant="ghost" size={isMobile ? "icon" : "sm"} onClick={e => {
+                  <Button variant="ghost" size="icon" onClick={e => {
               e.stopPropagation();
               onEdit(project);
             }}>
                     <Pencil className="h-4 w-4" />
-                    {!isMobile && <span className="ml-2">Redaguoti</span>}
                   </Button>
-                  <Button variant="ghost" size={isMobile ? "icon" : "sm"} onClick={e => {
+                  <Button variant="ghost" size="icon" onClick={e => {
               e.stopPropagation();
               onDelete(project.id);
             }}>
                     <Trash2 className="h-4 w-4" />
-                    {!isMobile && <span className="ml-2">Ištrinti</span>}
                   </Button>
                 </div>
               </div>}
