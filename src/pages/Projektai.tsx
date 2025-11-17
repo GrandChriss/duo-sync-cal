@@ -43,9 +43,11 @@ const Projektai = () => {
       filtered = filtered.filter((project) => project.urgency === filterUrgency);
     }
 
-    // Sort
+    // Sort - use creation date for archived, urgency for active by default
     const sorted = [...filtered].sort((a, b) => {
-      switch (sortBy) {
+      const effectiveSortBy = showArchived && sortBy === "urgency" ? "created_at" : sortBy;
+      
+      switch (effectiveSortBy) {
         case "created_at":
           return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
         case "deadline":
