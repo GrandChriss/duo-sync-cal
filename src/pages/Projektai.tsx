@@ -14,7 +14,6 @@ import type { Project, ProjectUrgency } from "@/types/project";
 const Projektai = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [filterUrgency, setFilterUrgency] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("urgency");
   const [showArchived, setShowArchived] = useState(false);
   const { signOut, profile } = useAuth();
@@ -38,11 +37,6 @@ const Projektai = () => {
     // Filter by archived status
     let filtered = projects.filter((project) => project.archived === showArchived);
 
-    // Filter by urgency
-    if (filterUrgency !== "all") {
-      filtered = filtered.filter((project) => project.urgency === filterUrgency);
-    }
-
     // Sort - use creation date for archived, urgency for active by default
     const sorted = [...filtered].sort((a, b) => {
       const effectiveSortBy = showArchived && sortBy === "urgency" ? "created_at" : sortBy;
@@ -61,7 +55,7 @@ const Projektai = () => {
     });
 
     return sorted;
-  }, [projects, filterUrgency, sortBy, showArchived]);
+  }, [projects, sortBy, showArchived]);
 
   const deleteProjectMutation = useMutation({
     mutationFn: async (projectId: string) => {
@@ -161,20 +155,6 @@ const Projektai = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2 md:gap-3">
-            <div className="w-full sm:w-48">
-              <Select value={filterUrgency} onValueChange={setFilterUrgency}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Filtruoti pagal skubumą" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Visi</SelectItem>
-                  <SelectItem value="Aukštas">Aukštas</SelectItem>
-                  <SelectItem value="Vidutinis">Vidutinis</SelectItem>
-                  <SelectItem value="Mažas">Mažas</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
             <div className="w-full sm:w-48">
               <Select value={sortBy} onValueChange={setSortBy}>
                 <SelectTrigger>
