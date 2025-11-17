@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Plus, LogOut, Calendar, Archive, User } from "lucide-react";
+import { Plus, LogOut, Calendar, Archive, User, ArrowUpDown } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { ProjectModal } from "@/components/project/ProjectModal";
 import { ProjectBoard } from "@/components/project/ProjectBoard";
@@ -15,6 +15,7 @@ const Projektai = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [sortBy, setSortBy] = useState<string>("urgency");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const [showArchived, setShowArchived] = useState(false);
   const { signOut, profile } = useAuth();
   const navigate = useNavigate();
@@ -40,22 +41,28 @@ const Projektai = () => {
     // Sort - use creation date for archived, urgency for active by default
     const sorted = [...filtered].sort((a, b) => {
       const effectiveSortBy = showArchived && sortBy === "urgency" ? "created_at" : sortBy;
+      let comparison = 0;
       
       switch (effectiveSortBy) {
         case "created_at":
-          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+          comparison = new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+          break;
         case "deadline":
-          return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+          comparison = new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+          break;
         case "urgency":
           const urgencyOrder: Record<ProjectUrgency, number> = { "Aukštas": 3, "Vidutinis": 2, "Mažas": 1 };
-          return urgencyOrder[b.urgency as ProjectUrgency] - urgencyOrder[a.urgency as ProjectUrgency];
+          comparison = urgencyOrder[b.urgency as ProjectUrgency] - urgencyOrder[a.urgency as ProjectUrgency];
+          break;
         default:
-          return 0;
+          comparison = 0;
       }
+      
+      return sortDirection === "desc" ? comparison : -comparison;
     });
 
     return sorted;
-  }, [projects, sortBy, showArchived]);
+  }, [projects, sortBy, sortDirection, showArchived]);
 
   const deleteProjectMutation = useMutation({
     mutationFn: async (projectId: string) => {
@@ -155,17 +162,28 @@ const Projektai = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2 md:gap-3">
-            <div className="w-full sm:w-48">
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Rūšiuoti pagal" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="created_at">Sukūrimo data</SelectItem>
-                  <SelectItem value="deadline">Terminas</SelectItem>
-                  <SelectItem value="urgency">Skubumas</SelectItem>
-                </SelectContent>
-              </Select>
+            <div className="flex gap-2">
+              <div className="w-full sm:w-48">
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Rūšiuoti pagal" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="created_at">Sukūrimo data</SelectItem>
+                    <SelectItem value="deadline">Terminas</SelectItem>
+                    <SelectItem value="urgency">Skubumas</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => setSortDirection(sortDirection === "desc" ? "asc" : "desc")}
+                className="h-10 w-10"
+                aria-label="Keisti rūšiavimo kryptį"
+              >
+                <ArrowUpDown className="h-5 w-5" />
+              </Button>
             </div>
           </div>
         </div>
