@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { lt } from "date-fns/locale";
-import { Pencil, Trash2, MapPin, ChevronDown, ChevronUp, Calendar, Banknote, User } from "lucide-react";
+import { Pencil, Trash2, MapPin, ChevronDown, ChevronUp, Calendar, Banknote, User, Phone, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -106,25 +106,21 @@ export const ProjectBoard = ({
 
                     {/* Customer Info */}
                     {(project.customer_name || project.customer_address || project.customer_phone || project.customer_additional_info) && <div className="mb-4 p-3 bg-background rounded-lg">
-                        <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-                          <User className="h-4 w-4" />
-                          Užsakovas
-                        </h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
                           {project.customer_name && <div className="flex items-start gap-2">
-                              <span className="font-medium">Vardas:</span>
+                              <User className="h-4 w-4 text-muted-foreground mt-0.5" />
                               <span>{project.customer_name}</span>
                             </div>}
                           {project.customer_address && <div className="flex items-start gap-2">
-                              <span className="font-medium">Adresas:</span>
+                              <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
                               <span>{project.customer_address}</span>
                             </div>}
                           {project.customer_phone && <div className="flex items-start gap-2">
-                              <span className="font-medium">Telefonas:</span>
+                              <Phone className="h-4 w-4 text-muted-foreground mt-0.5" />
                               <span>{project.customer_phone}</span>
                             </div>}
                           {project.customer_additional_info && <div className="flex items-start gap-2 col-span-full">
-                              <span className="font-medium">Papildoma info:</span>
+                              <Info className="h-4 w-4 text-muted-foreground mt-0.5" />
                               <span>{project.customer_additional_info}</span>
                             </div>}
                         </div>
