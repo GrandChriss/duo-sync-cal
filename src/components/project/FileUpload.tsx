@@ -4,6 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Upload, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import imageCompression from 'browser-image-compression';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 interface FileUploadProps {
   projectId: string;
@@ -162,6 +172,7 @@ interface FileListProps {
 export const FileList = ({ projectId, stage, onFileDeleted }: FileListProps) => {
   const [files, setFiles] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fileToDelete, setFileToDelete] = useState<any>(null);
 
   const loadFiles = async () => {
     const { data, error } = await supabase
@@ -177,12 +188,14 @@ export const FileList = ({ projectId, stage, onFileDeleted }: FileListProps) => 
     setLoading(false);
   };
 
-  const handleDelete = async (file: any) => {
+  const handleDelete = async () => {
+    if (!fileToDelete) return;
+    
     try {
       // Delete from storage
       const { error: storageError } = await supabase.storage
         .from('project-files')
-        .remove([file.file_path]);
+        .remove([fileToDelete.file_path]);
 
       if (storageError) throw storageError;
 
@@ -190,11 +203,12 @@ export const FileList = ({ projectId, stage, onFileDeleted }: FileListProps) => 
       const { error: dbError } = await supabase
         .from('project_files')
         .delete()
-        .eq('id', file.id);
+        .eq('id', fileToDelete.id);
 
       if (dbError) throw dbError;
 
       toast.success('Failas ištrintas');
+      setFileToDelete(null);
       loadFiles();
       onFileDeleted?.();
     } catch (error: any) {
@@ -218,28 +232,45 @@ export const FileList = ({ projectId, stage, onFileDeleted }: FileListProps) => 
   if (files.length === 0) return null;
 
   return (
-    <div className="mt-2 space-y-1">
-      {files.map((file) => (
-        <div key={file.id} className="flex items-center gap-2 text-[13px]">
-          <a
-            href={getFileUrl(file.file_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline flex-1 truncate"
-          >
-            {file.file_name}
-          </a>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => handleDelete(file)}
-            className="h-6 w-6 p-0"
-          >
-            <Trash2 className="h-3 w-3" />
-          </Button>
-        </div>
-      ))}
-    </div>
+    <>
+      <div className="mt-2 space-y-1">
+        {files.map((file) => (
+          <div key={file.id} className="flex items-center gap-2 text-[13px]">
+            <a
+              href={getFileUrl(file.file_path)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline flex-1 truncate"
+            >
+              {file.file_name}
+            </a>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setFileToDelete(file)}
+              className="h-6 w-6 p-0"
+            >
+              <Trash2 className="h-3 w-3" />
+            </Button>
+          </div>
+        ))}
+      </div>
+
+      <AlertDialog open={!!fileToDelete} onOpenChange={(open) => !open && setFileToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Ar tikrai norite ištrinti šį failą?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Šis veiksmas negrįžtamas. Failas "{fileToDelete?.file_name}" bus visam laikui ištrintas.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Atšaukti</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete}>Ištrinti</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 };
